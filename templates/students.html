@@ -1,0 +1,533 @@
+{% extends "base.html" %}
+
+{% block title %}Student Records | Smart SMS{% endblock %}
+
+{% block heading %}Student Management{% endblock %}
+
+{% block content %}
+
+<style>
+    .students-hero {
+        background: linear-gradient(120deg, #172554, #3730a3, #6366f1);
+        color: white;
+        padding: 28px;
+        border-radius: 18px;
+        margin-bottom: 24px;
+        box-shadow: 0 8px 25px rgba(55, 48, 163, 0.15);
+    }
+
+    .students-hero h3 {
+        font-weight: 750;
+        margin-bottom: 8px;
+    }
+
+    .students-hero p {
+        opacity: 0.8;
+        margin-bottom: 0;
+    }
+
+    .student-stat-card,
+    .student-main-card {
+        background: #fff;
+        border: 1px solid #e9edf5;
+        border-radius: 16px;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    }
+
+    .student-stat-card {
+        padding: 22px;
+        height: 100%;
+    }
+
+    .student-stat-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #e0e7ff;
+        color: #4338ca;
+        font-size: 21px;
+    }
+
+    .student-stat-card h3 {
+        font-weight: 750;
+        color: #1e293b;
+        margin: 10px 0 3px;
+    }
+
+    .student-stat-card p {
+        color: #64748b;
+        font-size: 13px;
+        margin: 0;
+    }
+
+    .student-main-card {
+        overflow: hidden;
+    }
+
+    .student-card-header {
+        padding: 22px 24px;
+        border-bottom: 1px solid #e9edf5;
+    }
+
+    .student-card-header h5 {
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 5px;
+    }
+
+    .student-search {
+        padding: 22px 24px;
+    }
+
+    .student-search .form-control {
+        min-height: 45px;
+        border-radius: 10px;
+        border-color: #dbe2ea;
+    }
+
+    .student-table thead th {
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 11px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        white-space: nowrap;
+        padding: 15px 12px;
+        border-bottom: none;
+    }
+
+    .student-table tbody td {
+        padding: 14px 12px;
+        vertical-align: middle;
+        color: #334155;
+        font-size: 13px;
+    }
+
+    .student-avatar {
+        width: 42px;
+        height: 42px;
+        min-width: 42px;
+        border-radius: 12px;
+        background: #e0e7ff;
+        color: #4338ca;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 750;
+        font-size: 16px;
+    }
+
+    .student-roll {
+        background: #f1f5f9;
+        color: #334155;
+        border: 1px solid #e2e8f0;
+        padding: 6px 10px;
+        border-radius: 7px;
+        font-weight: 600;
+        font-size: 12px;
+    }
+
+    .student-class {
+        background: #e0f2fe;
+        color: #0369a1;
+        padding: 7px 11px;
+        border-radius: 7px;
+        font-weight: 600;
+        font-size: 12px;
+    }
+
+    .student-action {
+        width: 34px;
+        height: 34px;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 8px;
+    }
+
+    .student-footer {
+        padding: 15px 22px;
+        border-top: 1px solid #e9edf5;
+        color: #64748b;
+        font-size: 12px;
+    }
+
+    .student-empty {
+        padding: 45px 15px;
+        text-align: center;
+    }
+
+    .student-empty i {
+        font-size: 42px;
+        color: #94a3b8;
+    }
+</style>
+
+
+<!-- PAGE HEADER -->
+
+<div class="students-hero">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3">
+
+        <div>
+
+            <h3>
+                <i class="bi bi-people-fill me-2"></i>
+                Student Records
+            </h3>
+
+            <p>
+                Manage, search and maintain all registered student information.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('add_student') }}"
+           class="btn btn-light px-4 py-2 fw-semibold">
+
+            <i class="bi bi-person-plus-fill me-2"></i>
+            Add New Student
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- STUDENT STATISTICS -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="student-stat-card">
+
+            <div class="student-stat-icon">
+
+                <i class="bi bi-people-fill"></i>
+
+            </div>
+
+            <h3>{{ students|length }}</h3>
+
+            <p>Displayed Students</p>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SEARCH SECTION -->
+
+<div class="student-main-card mb-4">
+
+    <div class="student-search">
+
+        <div class="d-flex align-items-center mb-3">
+
+            <div class="student-stat-icon me-3"
+                 style="width:40px;height:40px;font-size:17px;">
+
+                <i class="bi bi-search"></i>
+
+            </div>
+
+            <div>
+
+                <h5 class="fw-bold mb-1">
+                    Search Student Records
+                </h5>
+
+                <p class="text-muted small mb-0">
+                    Find students using their name or roll number.
+                </p>
+
+            </div>
+
+        </div>
+
+
+        <form action="{{ url_for('students') }}" method="GET">
+
+            <div class="row g-3 align-items-center">
+
+                <div class="col-md-8">
+
+                    <input
+                        type="text"
+                        name="search"
+                        class="form-control"
+                        placeholder="Enter student name or roll number..."
+                        value="{{ request.args.get('search', '') }}"
+                    >
+
+                </div>
+
+                <div class="col-md-4">
+
+                    <button type="submit"
+                            class="btn btn-primary px-4 me-2">
+
+                        <i class="bi bi-search me-1"></i>
+                        Search
+
+                    </button>
+
+                    <a href="{{ url_for('students') }}"
+                       class="btn btn-outline-secondary px-4">
+
+                        Reset
+
+                    </a>
+
+                </div>
+
+            </div>
+
+        </form>
+
+    </div>
+
+</div>
+
+
+<!-- STUDENT TABLE -->
+
+<div class="student-main-card">
+
+    <div class="student-card-header">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-2">
+
+            <div>
+
+                <h5>
+
+                    <i class="bi bi-mortarboard-fill text-primary me-2"></i>
+                    Registered Students
+
+                </h5>
+
+                <small class="text-muted">
+                    Student information and management
+                </small>
+
+            </div>
+
+            <span class="badge bg-primary-subtle text-primary px-3 py-2">
+
+                {{ students|length }} Records
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table table-hover student-table mb-0">
+
+            <thead>
+
+                <tr>
+
+                    <th class="ps-4">Student</th>
+                    <th>Roll Number</th>
+                    <th>Email</th>
+                    <th>Father Name</th>
+                    <th>Class</th>
+                    <th>Age</th>
+                    <th class="text-center">Actions</th>
+
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for student in students %}
+
+                <tr>
+
+                    <!-- STUDENT -->
+
+                    <td class="ps-4">
+
+                        <div class="d-flex align-items-center">
+
+                            <div class="student-avatar me-3">
+
+                                {{ student.name[:1]|upper }}
+
+                            </div>
+
+                            <div>
+
+                                <div class="fw-semibold text-dark">
+
+                                    {{ student.name }}
+
+                                </div>
+
+                                <small class="text-muted">
+                                    Student
+                                </small>
+
+                            </div>
+
+                        </div>
+
+                    </td>
+
+
+                    <!-- ROLL NUMBER -->
+
+                    <td>
+
+                        <span class="student-roll">
+
+                            {{ student.roll_number }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- EMAIL -->
+
+                    <td>
+
+                        {{ student.email or 'Not Provided' }}
+
+                    </td>
+
+
+                    <!-- FATHER NAME -->
+
+                    <td>
+
+                        {{ student.father_name or '-' }}
+
+                    </td>
+
+
+                    <!-- CLASS -->
+
+                    <td>
+
+                        <span class="student-class">
+
+                            {{ student.class_name or 'Not Assigned' }}
+
+                        </span>
+
+                    </td>
+
+
+                    <!-- AGE -->
+
+                    <td>
+
+                        {{ student.age or '-' }}
+
+                    </td>
+
+
+                    <!-- ACTIONS -->
+
+                    <td class="text-center">
+
+                        <a href="{{ url_for('edit_student', student_id=student.id) }}"
+                           class="btn btn-sm btn-outline-primary student-action me-1"
+                           title="Edit Student">
+
+                            <i class="bi bi-pencil-square"></i>
+
+                        </a>
+
+
+                        <form action="{{ url_for('delete_student', student_id=student.id) }}"
+                              method="POST"
+                              style="display:inline;"
+                              onsubmit="return confirm('Are you sure you want to delete this student?');">
+
+                            <button type="submit"
+                                    class="btn btn-sm btn-outline-danger student-action"
+                                    title="Delete Student">
+
+                                <i class="bi bi-trash3"></i>
+
+                            </button>
+
+                        </form>
+
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="7">
+
+                        <div class="student-empty">
+
+                            <i class="bi bi-person-exclamation"></i>
+
+                            <h5 class="fw-bold text-dark mt-3">
+                                No Students Found
+                            </h5>
+
+                            <p class="text-muted mb-3">
+
+                                No student records match your search.
+
+                            </p>
+
+                            <a href="{{ url_for('students') }}"
+                               class="btn btn-outline-primary">
+
+                                <i class="bi bi-arrow-clockwise me-1"></i>
+                                Show All Students
+
+                            </a>
+
+                        </div>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+
+    <!-- TABLE FOOTER -->
+
+    <div class="student-footer">
+
+        <i class="bi bi-info-circle me-1"></i>
+
+        Showing {{ students|length }} student record(s)
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,330 @@
+{% extends "base.html" %}
+
+{% block title %}HOD Dashboard | Smart SMS{% endblock %}
+
+{% block heading %}HOD Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+    .hod-welcome {
+        background: linear-gradient(135deg, #312e81, #4f46e5, #6366f1);
+        color: white;
+        padding: 30px;
+        border-radius: 18px;
+        margin-bottom: 28px;
+        box-shadow: 0 8px 25px rgba(79, 70, 229, 0.15);
+        position: relative;
+        overflow: hidden;
+    }
+
+    .hod-welcome h3 {
+        font-weight: 700;
+        margin-bottom: 10px;
+    }
+
+    .hod-welcome p {
+        margin-bottom: 0;
+        opacity: 0.85;
+    }
+
+    .hod-welcome-icon {
+        position: absolute;
+        right: 35px;
+        top: 15px;
+        font-size: 90px;
+        opacity: 0.12;
+    }
+
+    .dashboard-section-title {
+        font-size: 19px;
+        font-weight: 700;
+        color: #26324b;
+        margin-bottom: 20px;
+    }
+
+    .hod-stat-card {
+        background: #ffffff;
+        border-radius: 16px;
+        padding: 23px;
+        border: 1px solid #edf0f5;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.035);
+        height: 100%;
+        transition: all 0.25s ease;
+    }
+
+    .hod-stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.07);
+    }
+
+    .hod-stat-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+    .hod-stat-icon {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+        font-size: 21px;
+    }
+
+    .hod-stat-card h6 {
+        color: #8992a3;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 9px;
+    }
+
+    .hod-stat-card h2 {
+        color: #26324b;
+        font-size: 30px;
+        font-weight: 750;
+        margin-bottom: 0;
+    }
+
+    .hod-stat-footer {
+        color: #9aa3b2;
+        font-size: 12px;
+        margin-top: 12px;
+    }
+
+    .icon-blue {
+        background: #eaf2ff;
+        color: #2563eb;
+    }
+
+    .icon-green {
+        background: #e7f8ef;
+        color: #16a34a;
+    }
+
+    .icon-orange {
+        background: #fff3e6;
+        color: #ea580c;
+    }
+
+    .icon-purple {
+        background: #f1eaff;
+        color: #9333ea;
+    }
+
+    .icon-teal {
+        background: #e5f9f8;
+        color: #0d9488;
+    }
+
+    .hod-info-card {
+        background: #ffffff;
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        padding: 23px;
+        margin-top: 28px;
+        box-shadow: 0 4px 18px rgba(0, 0, 0, 0.035);
+    }
+
+    .hod-info-card h5 {
+        font-weight: 700;
+        color: #26324b;
+        margin-bottom: 12px;
+    }
+
+    .hod-info-card p {
+        color: #7b8495;
+        margin-bottom: 0;
+        line-height: 1.7;
+    }
+</style>
+
+<!-- Welcome Banner -->
+<div class="hod-welcome">
+
+    <div class="hod-welcome-icon">
+        <i class="bi bi-mortarboard-fill"></i>
+    </div>
+
+    <h3>
+        <i class="bi bi-speedometer2 me-2"></i>
+        HOD Overview Dashboard
+    </h3>
+
+    <p>
+        Monitor department statistics, academic resources
+        and overall student and faculty information.
+    </p>
+
+</div>
+
+<!-- Statistics Heading -->
+<div class="dashboard-section-title">
+
+    <i class="bi bi-bar-chart-fill text-primary me-2"></i>
+    Department Statistics
+
+</div>
+
+<!-- Statistics Cards -->
+<div class="row g-4">
+
+    <!-- Total Students -->
+    <div class="col-xl-4 col-md-6">
+
+        <div class="hod-stat-card">
+
+            <div class="hod-stat-top">
+
+                <div>
+                    <h6>TOTAL STUDENTS</h6>
+                    <h2>{{ total_students }}</h2>
+                </div>
+
+                <div class="hod-stat-icon icon-blue">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+            </div>
+
+            <div class="hod-stat-footer">
+                <i class="bi bi-person-check me-1"></i>
+                Registered students
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Total Teachers -->
+    <div class="col-xl-4 col-md-6">
+
+        <div class="hod-stat-card">
+
+            <div class="hod-stat-top">
+
+                <div>
+                    <h6>TOTAL TEACHERS</h6>
+                    <h2>{{ total_teachers }}</h2>
+                </div>
+
+                <div class="hod-stat-icon icon-green">
+                    <i class="bi bi-person-workspace"></i>
+                </div>
+
+            </div>
+
+            <div class="hod-stat-footer">
+                <i class="bi bi-person-badge me-1"></i>
+                Registered teaching staff
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Total Classes -->
+    <div class="col-xl-4 col-md-6">
+
+        <div class="hod-stat-card">
+
+            <div class="hod-stat-top">
+
+                <div>
+                    <h6>TOTAL CLASSES</h6>
+                    <h2>{{ total_classes }}</h2>
+                </div>
+
+                <div class="hod-stat-icon icon-orange">
+                    <i class="bi bi-building"></i>
+                </div>
+
+            </div>
+
+            <div class="hod-stat-footer">
+                <i class="bi bi-collection me-1"></i>
+                Available class groups
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Total Semesters -->
+    <div class="col-xl-6 col-md-6">
+
+        <div class="hod-stat-card">
+
+            <div class="hod-stat-top">
+
+                <div>
+                    <h6>TOTAL SEMESTERS</h6>
+                    <h2>{{ total_semesters }}</h2>
+                </div>
+
+                <div class="hod-stat-icon icon-purple">
+                    <i class="bi bi-calendar3"></i>
+                </div>
+
+            </div>
+
+            <div class="hod-stat-footer">
+                <i class="bi bi-calendar-check me-1"></i>
+                Configured academic semesters
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- Total Subjects -->
+    <div class="col-xl-6 col-md-6">
+
+        <div class="hod-stat-card">
+
+            <div class="hod-stat-top">
+
+                <div>
+                    <h6>TOTAL SUBJECTS</h6>
+                    <h2>{{ total_subjects }}</h2>
+                </div>
+
+                <div class="hod-stat-icon icon-teal">
+                    <i class="bi bi-journal-bookmark-fill"></i>
+                </div>
+
+            </div>
+
+            <div class="hod-stat-footer">
+                <i class="bi bi-book me-1"></i>
+                Registered theory and laboratory subjects
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+<!-- Information Card -->
+<div class="hod-info-card">
+
+    <h5>
+        <i class="bi bi-info-circle-fill text-primary me-2"></i>
+        Department Overview
+    </h5>
+
+    <p>
+        This dashboard provides a summary of department resources,
+        including registered students, teaching staff, classes,
+        academic semesters and subjects.
+        Use the navigation menu to access detailed academic
+        records and performance reports.
+    </p>
+
+</div>
+
+{% endblock %}

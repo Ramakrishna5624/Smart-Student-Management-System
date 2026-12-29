@@ -1,0 +1,457 @@
+{% extends "base.html" %}
+
+{% block title %}Create User Account{% endblock %}
+
+{% block heading %}Create User Account{% endblock %}
+
+{% block content %}
+
+<style>
+    .user-create-wrapper {
+        max-width: 1000px;
+        margin: auto;
+    }
+
+    .user-create-card {
+        background: #ffffff;
+        border: 1px solid #e9edf5;
+        border-radius: 18px;
+        box-shadow: 0 8px 30px rgba(30, 41, 59, 0.06);
+        overflow: hidden;
+    }
+
+    .user-create-header {
+        padding: 26px 30px;
+        background: linear-gradient(120deg, #172554, #3730a3);
+        color: white;
+    }
+
+    .user-create-header h4 {
+        font-weight: 700;
+        margin-bottom: 7px;
+    }
+
+    .user-create-header p {
+        margin-bottom: 0;
+        color: #dbeafe;
+        font-size: 14px;
+    }
+
+    .user-create-body {
+        padding: 30px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #334155;
+        font-size: 14px;
+    }
+
+    .form-control,
+    .form-select {
+        min-height: 46px;
+        border-radius: 10px;
+        border: 1px solid #dbe2ea;
+        padding: 10px 13px;
+    }
+
+    .form-control:focus,
+    .form-select:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
+
+    .field-help {
+        font-size: 12px;
+        margin-top: 6px;
+        color: #64748b;
+    }
+
+    .section-heading {
+        font-size: 15px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 22px;
+    }
+
+    .role-info {
+        background: #f1f5ff;
+        border: 1px solid #dbeafe;
+        border-radius: 12px;
+        padding: 15px;
+        margin-top: 10px;
+    }
+
+    .role-info i {
+        color: #4f46e5;
+        font-size: 20px;
+    }
+
+    .action-area {
+        border-top: 1px solid #edf0f5;
+        padding-top: 24px;
+        margin-top: 25px;
+    }
+
+    .btn-create {
+        background: linear-gradient(120deg, #4f46e5, #6366f1);
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 11px 23px;
+        font-weight: 600;
+    }
+
+    .btn-create:hover {
+        color: white;
+        background: #4338ca;
+        transform: translateY(-1px);
+    }
+
+    .btn-cancel {
+        border-radius: 9px;
+        padding: 10px 22px;
+        font-weight: 600;
+    }
+
+    @media (max-width: 576px) {
+        .user-create-body {
+            padding: 20px;
+        }
+
+        .user-create-header {
+            padding: 22px;
+        }
+    }
+</style>
+
+<div class="user-create-wrapper">
+
+    <div class="user-create-card">
+
+        <!-- Header -->
+        <div class="user-create-header">
+
+            <div class="d-flex align-items-center gap-3">
+
+                <div>
+                    <i class="bi bi-person-plus-fill"
+                       style="font-size: 34px;"></i>
+                </div>
+
+                <div>
+                    <h4>Create New User</h4>
+
+                    <p>
+                        Add a new account to the Smart Student Management System.
+                    </p>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Form Body -->
+        <div class="user-create-body">
+
+            <h5 class="section-heading">
+                <i class="bi bi-person-vcard me-2 text-primary"></i>
+                Account Information
+            </h5>
+
+            <form method="POST"
+                  action="{{ url_for('add_user') }}">
+
+                <div class="row">
+
+                    <!-- Full Name -->
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label">
+                            Full Name *
+                        </label>
+
+                        <input type="text"
+                               name="full_name"
+                               id="full_name"
+                               class="form-control"
+                               placeholder="Enter full name"
+                               required>
+
+                    </div>
+
+                    <!-- Username -->
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label">
+                            Username
+                        </label>
+
+                        <input type="text"
+                               name="username"
+                               id="username"
+                               class="form-control"
+                               placeholder="Enter username">
+
+                        <div class="field-help"
+                             id="username_help">
+
+                            Enter a username.
+
+                        </div>
+
+                    </div>
+
+                    <!-- Email -->
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label">
+                            Email / College Gmail *
+                        </label>
+
+                        <input type="email"
+                               name="email"
+                               id="email"
+                               class="form-control"
+                               placeholder="example@college.com"
+                               required>
+
+                    </div>
+
+                    <!-- Password -->
+                    <div class="col-md-6 mb-4">
+
+                        <label class="form-label">
+                            Password *
+                        </label>
+
+                        <input type="password"
+                               name="password"
+                               id="password"
+                               class="form-control"
+                               placeholder="Create a password"
+                               minlength="8"
+                               required>
+
+                        <div class="field-help">
+                            Password must contain at least 8 characters.
+                        </div>
+
+                    </div>
+
+                    <!-- Role -->
+                    <div class="col-md-6 mb-3">
+
+                        <label class="form-label">
+                            Account Role *
+                        </label>
+
+                        <select name="role"
+                                id="role"
+                                class="form-select"
+                                required>
+
+                            <option value="">
+                                Select Account Role
+                            </option>
+
+                            <option value="admin">
+                                Admin
+                            </option>
+
+                            <option value="hod">
+                                HOD
+                            </option>
+
+                            <option value="class_teacher">
+                                Class Teacher
+                            </option>
+
+                            <option value="subject_teacher">
+                                Subject Teacher
+                            </option>
+
+                            <option value="student">
+                                Student
+                            </option>
+
+                        </select>
+
+                    </div>
+
+                </div>
+
+                <!-- Role Information -->
+                <div class="role-info">
+
+                    <div class="d-flex align-items-center gap-3">
+
+                        <i class="bi bi-shield-check"></i>
+
+                        <div>
+
+                            <div class="fw-semibold text-dark"
+                                 id="role_title">
+
+                                Account Permissions
+
+                            </div>
+
+                            <small class="text-muted"
+                                   id="role_description">
+
+                                Select a role to understand the account type.
+
+                            </small>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <!-- Actions -->
+                <div class="action-area d-flex flex-wrap gap-2">
+
+                    <button type="submit"
+                            class="btn btn-create">
+
+                        <i class="bi bi-person-check-fill me-2"></i>
+                        Create User Account
+
+                    </button>
+
+                    <a href="{{ url_for('admin_users') }}"
+                       class="btn btn-outline-secondary btn-cancel">
+
+                        <i class="bi bi-arrow-left me-2"></i>
+                        Cancel
+
+                    </a>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+const roleField = document.getElementById("role");
+const usernameField = document.getElementById("username");
+const emailField = document.getElementById("email");
+const usernameHelp = document.getElementById("username_help");
+
+const roleTitle = document.getElementById("role_title");
+const roleDescription = document.getElementById("role_description");
+
+
+function updateUsernameField() {
+
+    if (roleField.value === "student") {
+
+        usernameField.value =
+            emailField.value.trim().toLowerCase();
+
+        usernameField.readOnly = true;
+
+        usernameField.required = false;
+
+        usernameHelp.textContent =
+            "Student username will automatically be their college Gmail.";
+
+    } else {
+
+        usernameField.readOnly = false;
+
+        usernameField.required = true;
+
+        usernameHelp.textContent =
+            "Enter a unique username.";
+
+    }
+
+}
+
+
+const roleDescriptions = {
+
+    admin: [
+        "Administrator Account",
+        "Manage users, students, academic records and system settings."
+    ],
+
+    hod: [
+        "Head of Department Account",
+        "Monitor academic activities, student performance and reports."
+    ],
+
+    class_teacher: [
+        "Class Teacher Account",
+        "Manage assigned class activities and monitor student records."
+    ],
+
+    subject_teacher: [
+        "Subject Teacher Account",
+        "Manage subject marks and monitor student performance."
+    ],
+
+    student: [
+        "Student Account",
+        "Access personal academic information and performance reports."
+    ]
+
+};
+
+
+function updateRoleInformation() {
+
+    const selectedRole = roleField.value;
+
+    if (roleDescriptions[selectedRole]) {
+
+        roleTitle.textContent =
+            roleDescriptions[selectedRole][0];
+
+        roleDescription.textContent =
+            roleDescriptions[selectedRole][1];
+
+    } else {
+
+        roleTitle.textContent = "Account Permissions";
+
+        roleDescription.textContent =
+            "Select a role to understand the account type.";
+
+    }
+
+}
+
+
+roleField.addEventListener("change", function() {
+
+    updateUsernameField();
+
+    updateRoleInformation();
+
+});
+
+
+emailField.addEventListener("input", function() {
+
+    if (roleField.value === "student") {
+
+        usernameField.value =
+            emailField.value.trim().toLowerCase();
+
+    }
+
+});
+
+</script>
+
+{% endblock %}

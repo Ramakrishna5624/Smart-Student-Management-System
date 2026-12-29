@@ -1,0 +1,733 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Smart SMS{% endblock %}</title>
+
+    <!-- Bootstrap -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet">
+
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet"
+          href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap"
+          rel="stylesheet">
+
+    <!-- Existing CSS -->
+    <link rel="stylesheet"
+          href="{{ url_for('static', filename='css/style.css') }}">
+
+    <style>
+
+        :root {
+            --sidebar-bg: #111827;
+            --sidebar-hover: #263449;
+            --primary: #4f46e5;
+            --primary-light: #eef2ff;
+            --body-bg: #f5f7fb;
+            --text-dark: #1e293b;
+            --text-muted: #94a3b8;
+            --card-radius: 16px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            font-family: 'Inter', sans-serif;
+            background: var(--body-bg);
+            color: var(--text-dark);
+        }
+
+        /* SIDEBAR */
+
+        .sidebar {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 265px;
+            height: 100vh;
+            background: var(--sidebar-bg);
+            padding: 25px 17px;
+            overflow-y: auto;
+            z-index: 1050;
+            transition: transform 0.3s ease;
+        }
+
+        .brand {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 5px 10px 28px;
+            border-bottom: 1px solid rgba(255,255,255,0.09);
+            margin-bottom: 25px;
+        }
+
+        .brand-icon {
+            width: 43px;
+            height: 43px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #6366f1, #8b5cf6);
+            color: white;
+            border-radius: 13px;
+            font-size: 23px;
+        }
+
+        .brand h3 {
+            color: white;
+            font-size: 20px;
+            font-weight: 800;
+            margin: 0;
+        }
+
+        .brand small {
+            color: #94a3b8;
+            font-size: 10px;
+            letter-spacing: 1.3px;
+        }
+
+        .menu-heading {
+            color: #64748b;
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1.5px;
+            padding: 0 12px;
+            margin: 22px 0 10px;
+        }
+
+        .sidebar a {
+            display: flex;
+            align-items: center;
+            gap: 13px;
+            color: #cbd5e1;
+            text-decoration: none;
+            padding: 12px 13px;
+            margin-bottom: 5px;
+            border-radius: 10px;
+            font-size: 13px;
+            font-weight: 500;
+            transition: all 0.25s ease;
+        }
+
+        .sidebar a i {
+            font-size: 17px;
+            width: 21px;
+            text-align: center;
+        }
+
+        .sidebar a:hover {
+            background: var(--sidebar-hover);
+            color: white;
+            transform: translateX(3px);
+        }
+
+        .sidebar a.active {
+            background: linear-gradient(135deg, #4f46e5, #6366f1);
+            color: white;
+            box-shadow: 0 5px 15px rgba(79,70,229,0.25);
+        }
+
+        .sidebar-divider {
+            border-color: rgba(255,255,255,0.12);
+            margin: 22px 5px;
+        }
+
+        .logout-link {
+            color: #fca5a5 !important;
+        }
+
+        .logout-link:hover {
+            background: rgba(239,68,68,0.15) !important;
+            color: #fecaca !important;
+        }
+
+        /* MAIN CONTENT */
+
+        .main-content {
+            margin-left: 265px;
+            min-height: 100vh;
+            transition: margin 0.3s ease;
+        }
+
+        /* TOP HEADER */
+
+        .top-header {
+            height: 78px;
+            background: white;
+            padding: 0 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            border-bottom: 1px solid #e9edf4;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+        }
+
+        .header-left {
+            display: flex;
+            align-items: center;
+            gap: 15px;
+        }
+
+        .header-title {
+            font-size: 21px;
+            font-weight: 750;
+            margin: 0;
+            color: #1e293b;
+        }
+
+        .header-subtitle {
+            font-size: 11px;
+            color: #94a3b8;
+            margin-top: 3px;
+        }
+
+        .header-profile {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+        }
+
+        .profile-avatar {
+            width: 39px;
+            height: 39px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: var(--primary-light);
+            color: var(--primary);
+            font-size: 19px;
+        }
+
+        .profile-name {
+            font-size: 12px;
+            font-weight: 700;
+            margin: 0;
+        }
+
+        .profile-role {
+            font-size: 10px;
+            color: #94a3b8;
+            text-transform: capitalize;
+            margin: 0;
+        }
+
+        /* PAGE CONTENT */
+
+        .page-content {
+            padding: 30px;
+        }
+
+        /* GLOBAL CARDS */
+
+        .card {
+            border: none !important;
+            border-radius: var(--card-radius) !important;
+        }
+
+        .shadow-sm {
+            box-shadow: 0 4px 20px rgba(15,23,42,0.045) !important;
+        }
+
+        /* BUTTONS */
+
+        .btn {
+            border-radius: 9px;
+            font-weight: 600;
+            font-size: 13px;
+            padding: 9px 16px;
+            transition: all 0.2s ease;
+        }
+
+        .btn-primary {
+            background: var(--primary);
+            border-color: var(--primary);
+        }
+
+        .btn-primary:hover {
+            background: #4338ca;
+            border-color: #4338ca;
+            transform: translateY(-1px);
+        }
+
+        /* TABLES */
+
+        .table {
+            font-size: 13px;
+        }
+
+        .table thead th {
+            background: #f8fafc;
+            color: #64748b;
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+            padding: 14px;
+            border-bottom: 1px solid #e2e8f0;
+        }
+
+        .table tbody td {
+            padding: 13px 14px;
+            vertical-align: middle;
+        }
+
+        /* FORMS */
+
+        .form-label {
+            font-size: 12px;
+            font-weight: 600;
+            color: #475569;
+        }
+
+        .form-control,
+        .form-select {
+            border-radius: 9px;
+            border: 1px solid #e2e8f0;
+            padding: 10px 12px;
+            font-size: 13px;
+        }
+
+        .form-control:focus,
+        .form-select:focus {
+            border-color: #818cf8;
+            box-shadow: 0 0 0 3px rgba(99,102,241,0.12);
+        }
+
+        /* BADGES */
+
+        .badge {
+            font-weight: 600;
+            padding: 6px 10px;
+            border-radius: 7px;
+        }
+
+        /* MOBILE MENU BUTTON */
+
+        .menu-toggle {
+            display: none;
+            border: none;
+            background: var(--primary-light);
+            color: var(--primary);
+            padding: 8px 11px;
+            border-radius: 9px;
+            font-size: 20px;
+        }
+
+        .sidebar-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(15,23,42,0.5);
+            z-index: 1040;
+        }
+
+        /* RESPONSIVE */
+
+        @media (max-width: 992px) {
+
+            .sidebar {
+                transform: translateX(-100%);
+            }
+
+            .sidebar.show {
+                transform: translateX(0);
+            }
+
+            .sidebar-overlay.show {
+                display: block;
+            }
+
+            .main-content {
+                margin-left: 0;
+            }
+
+            .menu-toggle {
+                display: inline-flex;
+                align-items: center;
+                justify-content: center;
+            }
+
+            .page-content {
+                padding: 20px;
+            }
+
+            .top-header {
+                padding: 0 18px;
+            }
+
+        }
+
+        @media (max-width: 576px) {
+
+            .header-title {
+                font-size: 16px;
+            }
+
+            .header-subtitle {
+                display: none;
+            }
+
+            .profile-name {
+                display: none;
+            }
+
+            .page-content {
+                padding: 15px;
+            }
+
+        }
+
+    </style>
+
+</head>
+
+<body>
+
+{% set role = session.get('role') %}
+{% set current_path = request.path %}
+
+<!-- SIDEBAR OVERLAY -->
+<div class="sidebar-overlay" id="sidebarOverlay"
+     onclick="closeSidebar()"></div>
+
+
+<!-- SIDEBAR -->
+<aside class="sidebar" id="sidebar">
+
+    <div class="brand">
+
+        <div class="brand-icon">
+            <i class="bi bi-mortarboard-fill"></i>
+        </div>
+
+        <div>
+            <h3>Smart SMS</h3>
+            <small>STUDENT MANAGEMENT</small>
+        </div>
+
+    </div>
+
+
+    <!-- ADMIN MENU -->
+    {% if role == 'admin' %}
+
+        <div class="menu-heading">MAIN MENU</div>
+
+        <a href="{{ url_for('admin_dashboard') }}"
+           class="{% if current_path == url_for('admin_dashboard') %}active{% endif %}">
+            <i class="bi bi-grid-1x2-fill"></i>
+            Dashboard
+        </a>
+
+        <a href="/students"
+           class="{% if current_path == '/students' %}active{% endif %}">
+            <i class="bi bi-people-fill"></i>
+            Students
+        </a>
+
+        <a href="/add_student"
+           class="{% if current_path == '/add_student' %}active{% endif %}">
+            <i class="bi bi-person-plus-fill"></i>
+            Add Student
+        </a>
+
+        <a href="/upload_students"
+           class="{% if current_path == '/upload_students' %}active{% endif %}">
+            <i class="bi bi-file-earmark-spreadsheet-fill"></i>
+            Bulk Registration
+        </a>
+
+
+        <div class="menu-heading">ACADEMICS</div>
+
+        <a href="/marks"
+           class="{% if current_path == '/marks' %}active{% endif %}">
+            <i class="bi bi-pencil-square"></i>
+            Enter Marks
+        </a>
+
+        <a href="/marks_report"
+           class="{% if current_path == '/marks_report' %}active{% endif %}">
+            <i class="bi bi-clipboard-data-fill"></i>
+            Marks Report
+        </a>
+
+        <a href="/upload_marks"
+           class="{% if current_path == '/upload_marks' %}active{% endif %}">
+            <i class="bi bi-file-earmark-excel-fill"></i>
+            Excel Marks Upload
+        </a>
+
+        <a href="{{ url_for('performance') }}"
+           class="{% if current_path == url_for('performance') %}active{% endif %}">
+            <i class="bi bi-graph-up-arrow"></i>
+            Performance Analytics
+        </a>
+
+        <a href="{{ url_for('semesters') }}"
+           class="{% if current_path == url_for('semesters') %}active{% endif %}">
+            <i class="bi bi-calendar3"></i>
+            Semester Management
+        </a>
+
+        <a href="{{ url_for('subjects') }}"
+           class="{% if current_path == url_for('subjects') %}active{% endif %}">
+            <i class="bi bi-book-fill"></i>
+            Subject Management
+        </a>
+
+
+        <div class="menu-heading">ADMINISTRATION</div>
+
+        <a href="{{ url_for('admin_users') }}"
+           class="{% if current_path == url_for('admin_users') %}active{% endif %}">
+            <i class="bi bi-person-gear"></i>
+            User Management
+        </a>
+
+        <a href="{{ url_for('admin_password_requests') }}"
+           class="{% if current_path == url_for('admin_password_requests') %}active{% endif %}">
+            <i class="bi bi-shield-lock-fill"></i>
+            Password Recovery
+        </a>
+
+
+    <!-- HOD MENU -->
+    {% elif role == 'hod' %}
+
+        <div class="menu-heading">HOD WORKSPACE</div>
+
+        <a href="{{ url_for('hod_dashboard') }}"
+           class="{% if current_path == url_for('hod_dashboard') %}active{% endif %}">
+            <i class="bi bi-grid-1x2-fill"></i>
+            Dashboard
+        </a>
+
+        <a href="/students">
+            <i class="bi bi-people-fill"></i>
+            Students
+        </a>
+
+        <a href="/marks_report">
+            <i class="bi bi-clipboard-data-fill"></i>
+            Marks Report
+        </a>
+
+        <a href="{{ url_for('performance') }}">
+            <i class="bi bi-graph-up-arrow"></i>
+            Performance Analytics
+        </a>
+
+        <a href="{{ url_for('semesters') }}">
+            <i class="bi bi-calendar3"></i>
+            Semester Management
+        </a>
+
+        <a href="{{ url_for('subjects') }}">
+            <i class="bi bi-book-fill"></i>
+            Subject Management
+        </a>
+
+
+    <!-- TEACHER MENU -->
+    {% elif role in ['class_teacher', 'subject_teacher'] %}
+
+        <div class="menu-heading">TEACHER WORKSPACE</div>
+
+        <a href="{{ url_for('teacher_dashboard') }}"
+           class="{% if current_path == url_for('teacher_dashboard') %}active{% endif %}">
+            <i class="bi bi-grid-1x2-fill"></i>
+            Dashboard
+        </a>
+
+        <a href="/students">
+            <i class="bi bi-people-fill"></i>
+            Students
+        </a>
+
+        <a href="/marks">
+            <i class="bi bi-pencil-square"></i>
+            Enter Marks
+        </a>
+
+        <a href="/marks_report">
+            <i class="bi bi-clipboard-data-fill"></i>
+            Marks Report
+        </a>
+
+        <a href="{{ url_for('performance') }}">
+            <i class="bi bi-graph-up-arrow"></i>
+            Performance Analytics
+        </a>
+
+
+    <!-- STUDENT MENU -->
+    {% elif role == 'student' %}
+
+        <div class="menu-heading">STUDENT WORKSPACE</div>
+
+        <a href="{{ url_for('student_dashboard') }}"
+           class="{% if current_path == url_for('student_dashboard') %}active{% endif %}">
+            <i class="bi bi-grid-1x2-fill"></i>
+            My Dashboard
+        </a>
+
+    {% endif %}
+
+
+    <hr class="sidebar-divider">
+
+    <a href="{{ url_for('logout') }}" class="logout-link">
+        <i class="bi bi-box-arrow-left"></i>
+        Logout
+    </a>
+
+</aside>
+
+
+<!-- MAIN CONTENT -->
+<div class="main-content">
+
+
+    <!-- TOP HEADER -->
+    <header class="top-header">
+
+        <div class="header-left">
+
+            <button class="menu-toggle"
+                    onclick="toggleSidebar()"
+                    aria-label="Toggle navigation">
+                <i class="bi bi-list"></i>
+            </button>
+
+            <div>
+                <h2 class="header-title">
+                    {% block heading %}Dashboard{% endblock %}
+                </h2>
+
+                <div class="header-subtitle">
+                    Smart Student Management System
+                </div>
+            </div>
+
+        </div>
+
+
+        <div class="header-profile">
+
+            <div class="profile-avatar">
+                <i class="bi bi-person-fill"></i>
+            </div>
+
+            <div>
+                <p class="profile-name">
+    {{ session.get('full_name', 'Welcome') }}
+</p>
+
+<p class="profile-role">
+    {% set role = session.get('role', 'User') %}
+
+    {% if role == 'admin' %}
+        Administrator
+    {% elif role == 'hod' %}
+        HOD
+    {% elif role == 'class_teacher' %}
+        Class Teacher
+    {% elif role == 'subject_teacher' %}
+        Teacher
+    {% elif role == 'student' %}
+        Student
+    {% else %}
+        {{ role|replace('_', ' ')|title }}
+    {% endif %}
+</p>
+            </div>
+
+        </div>
+
+    </header>
+
+
+    <!-- PAGE CONTENT -->
+    <main class="page-content">
+
+
+        <!-- FLASH MESSAGES -->
+        {% with messages = get_flashed_messages(with_categories=true) %}
+
+            {% if messages %}
+
+                {% for category, message in messages %}
+
+                    <div class="alert alert-{{ category }} alert-dismissible fade show shadow-sm"
+                         role="alert">
+
+                        <i class="bi bi-info-circle-fill me-2"></i>
+
+                        {{ message }}
+
+                        <button type="button"
+                                class="btn-close"
+                                data-bs-dismiss="alert"
+                                aria-label="Close">
+                        </button>
+
+                    </div>
+
+                {% endfor %}
+
+            {% endif %}
+
+        {% endwith %}
+
+
+        <!-- CHILD TEMPLATE CONTENT -->
+        {% block content %}{% endblock %}
+
+
+    </main>
+
+</div>
+
+
+<!-- BOOTSTRAP JS -->
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+
+
+<!-- SIDEBAR SCRIPT -->
+<script>
+
+    function toggleSidebar() {
+
+        document.getElementById("sidebar").classList.toggle("show");
+
+        document.getElementById("sidebarOverlay").classList.toggle("show");
+
+    }
+
+    function closeSidebar() {
+
+        document.getElementById("sidebar").classList.remove("show");
+
+        document.getElementById("sidebarOverlay").classList.remove("show");
+
+    }
+
+</script>
+
+</body>
+</html>

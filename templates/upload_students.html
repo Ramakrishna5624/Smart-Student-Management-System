@@ -1,0 +1,459 @@
+{% extends "base.html" %}
+
+{% block title %}Bulk Student Registration | Smart SMS{% endblock %}
+
+{% block heading %}Bulk Student Registration{% endblock %}
+
+{% block content %}
+
+<style>
+    .bulk-hero {
+        background: linear-gradient(120deg, #253b80, #5368d8);
+        color: white;
+        padding: 28px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+    }
+
+    .bulk-card {
+        background: #fff;
+        border: 1px solid #edf0f5;
+        border-radius: 15px;
+        box-shadow: 0 4px 15px rgba(30,41,59,.04);
+        height: 100%;
+        overflow: hidden;
+    }
+
+    .bulk-card-body {
+        padding: 25px;
+    }
+
+    .step-number {
+        width: 48px;
+        height: 48px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 13px;
+        font-size: 22px;
+        margin-bottom: 17px;
+    }
+
+    .step-card h6 {
+        font-weight: 700;
+        color: #293650;
+    }
+
+    .step-card p {
+        color: #8490a5;
+        font-size: 13px;
+        margin-bottom: 0;
+        line-height: 1.6;
+    }
+
+    .section-heading {
+        font-weight: 700;
+        color: #293650;
+    }
+
+    .upload-zone {
+        display: block;
+        text-align: center;
+        padding: 42px 20px;
+        background: #f7f9ff;
+        border: 2px dashed #aab9dc;
+        border-radius: 14px;
+        cursor: pointer;
+        transition: .2s;
+    }
+
+    .upload-zone:hover {
+        background: #eef2ff;
+        border-color: #5368d8;
+    }
+
+    .upload-zone i {
+        font-size: 48px;
+        color: #5368d8;
+    }
+
+    .upload-zone h6 {
+        font-weight: 700;
+        margin-top: 15px;
+        color: #293650;
+    }
+
+    .upload-zone p {
+        color: #8490a5;
+        font-size: 13px;
+    }
+
+    .template-icon {
+        font-size: 65px;
+        color: #15966d;
+    }
+
+    .instruction-item {
+        display: flex;
+        gap: 10px;
+        align-items: flex-start;
+        margin-bottom: 14px;
+        font-size: 13px;
+        color: #59657b;
+    }
+
+    .instruction-item i {
+        color: #15966d;
+        font-size: 16px;
+        margin-top: 1px;
+    }
+</style>
+
+
+<!-- Page Header -->
+<div class="bulk-hero">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <div>
+            <h3 class="fw-bold mb-2">
+                <i class="bi bi-people-fill me-2"></i>
+                Bulk Student Registration
+            </h3>
+
+            <p class="mb-0 opacity-75">
+                Register multiple students quickly using an Excel spreadsheet.
+            </p>
+        </div>
+
+        <span class="badge bg-light text-primary px-3 py-2">
+            <i class="bi bi-file-earmark-excel me-1"></i>
+            Excel Import
+        </span>
+
+    </div>
+
+</div>
+
+
+<!-- Process Steps -->
+<div class="row g-4 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="bulk-card step-card">
+
+            <div class="bulk-card-body">
+
+                <div class="step-number"
+                     style="background:#edf0ff;color:#4056c5;">
+
+                    <i class="bi bi-download"></i>
+
+                </div>
+
+                <h6>01. Download Template</h6>
+
+                <p>
+                    Download the official Excel template containing
+                    all required student columns.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="bulk-card step-card">
+
+            <div class="bulk-card-body">
+
+                <div class="step-number"
+                     style="background:#e3f8f1;color:#15966d;">
+
+                    <i class="bi bi-pencil-square"></i>
+
+                </div>
+
+                <h6>02. Enter Student Details</h6>
+
+                <p>
+                    Fill in the student information carefully
+                    without changing the template headers.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="bulk-card step-card">
+
+            <div class="bulk-card-body">
+
+                <div class="step-number"
+                     style="background:#fff2e5;color:#d98227;">
+
+                    <i class="bi bi-cloud-arrow-up"></i>
+
+                </div>
+
+                <h6>03. Upload Excel File</h6>
+
+                <p>
+                    Upload your completed spreadsheet to
+                    register students in Smart SMS.
+                </p>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<div class="row g-4">
+
+    <!-- Download Template -->
+    <div class="col-lg-5">
+
+        <div class="bulk-card">
+
+            <div class="bulk-card-body">
+
+                <h5 class="section-heading mb-1">
+                    <i class="bi bi-file-earmark-excel text-success me-2"></i>
+                    Excel Template
+                </h5>
+
+                <p class="text-muted small">
+                    Download the official student registration format.
+                </p>
+
+                <hr>
+
+                <div class="text-center py-4">
+
+                    <i class="bi bi-file-earmark-spreadsheet template-icon"></i>
+
+                    <h5 class="fw-bold mt-3">
+                        Student Registration Template
+                    </h5>
+
+                    <p class="text-muted small">
+                        Enter student details in the downloaded Excel file.
+                    </p>
+
+                    <a href="{{ url_for('download_student_template') }}"
+                       class="btn btn-success px-4 py-3 mt-2">
+
+                        <i class="bi bi-download me-2"></i>
+                        Download Excel Template
+
+                    </a>
+
+                </div>
+
+                <div class="alert alert-success border-0 rounded-3 mb-0">
+
+                    <i class="bi bi-check-circle-fill me-2"></i>
+
+                    Always use the official template to maintain
+                    the correct column format.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Upload Excel -->
+    <div class="col-lg-7">
+
+        <div class="bulk-card">
+
+            <div class="bulk-card-body">
+
+                <h5 class="section-heading mb-1">
+                    <i class="bi bi-cloud-upload text-primary me-2"></i>
+                    Upload Student Records
+                </h5>
+
+                <p class="text-muted small">
+                    Select your completed Excel spreadsheet.
+                </p>
+
+                <hr>
+
+                <form method="POST"
+                      action="{{ url_for('upload_students_excel') }}"
+                      enctype="multipart/form-data">
+
+                    <label for="student_file" class="upload-zone w-100">
+
+                        <i class="bi bi-cloud-arrow-up-fill"></i>
+
+                        <h6>Choose Your Excel File</h6>
+
+                        <p class="mb-2">
+                            Click here to browse your computer.
+                        </p>
+
+                        <span class="badge bg-success bg-opacity-10 text-success px-3 py-2">
+                            Supported format: .XLSX
+                        </span>
+
+                    </label>
+
+
+                    <input type="file"
+                           id="student_file"
+                           name="student_file"
+                           class="form-control mt-3"
+                           accept=".xlsx"
+                           required>
+
+
+                    <div id="fileInfo"
+                         class="alert alert-primary mt-3 d-none">
+
+                        <i class="bi bi-file-earmark-excel me-2"></i>
+
+                        <strong>Selected file:</strong>
+
+                        <span id="fileName"></span>
+
+                    </div>
+
+
+                    <button type="submit"
+                            class="btn btn-primary w-100 py-3 mt-3">
+
+                        <i class="bi bi-upload me-2"></i>
+                        Upload Students
+
+                    </button>
+
+                </form>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Instructions -->
+<div class="bulk-card mt-4">
+
+    <div class="bulk-card-body">
+
+        <h5 class="section-heading mb-3">
+
+            <i class="bi bi-info-circle-fill text-primary me-2"></i>
+            Important Upload Instructions
+
+        </h5>
+
+        <hr>
+
+        <div class="row">
+
+            <div class="col-md-6">
+
+                <div class="instruction-item">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Upload only Excel files with the .xlsx extension.</span>
+                </div>
+
+                <div class="instruction-item">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Do not modify the original column headers.</span>
+                </div>
+
+            </div>
+
+
+            <div class="col-md-6">
+
+                <div class="instruction-item">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Provide all mandatory student details.</span>
+                </div>
+
+                <div class="instruction-item">
+                    <i class="bi bi-check-circle-fill"></i>
+                    <span>Verify student roll numbers before uploading.</span>
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- File Selection Script -->
+<script>
+
+document.addEventListener("DOMContentLoaded", function () {
+
+    const fileInput = document.getElementById("student_file");
+
+    const fileInfo = document.getElementById("fileInfo");
+
+    const fileName = document.getElementById("fileName");
+
+
+    fileInput.addEventListener("change", function () {
+
+        if (this.files.length > 0) {
+
+            const selectedFile = this.files[0];
+
+            if (!selectedFile.name.toLowerCase().endsWith(".xlsx")) {
+
+                alert("Please select a valid .xlsx Excel file.");
+
+                this.value = "";
+
+                fileInfo.classList.add("d-none");
+
+                return;
+
+            }
+
+            fileName.textContent = selectedFile.name;
+
+            fileInfo.classList.remove("d-none");
+
+        } else {
+
+            fileInfo.classList.add("d-none");
+
+        }
+
+    });
+
+});
+
+</script>
+
+{% endblock %}

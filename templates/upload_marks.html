@@ -1,0 +1,626 @@
+{% extends "base.html" %}
+
+{% block title %}Excel Marks Upload{% endblock %}
+
+{% block heading %}Excel Marks Upload{% endblock %}
+
+{% block content %}
+
+<div class="container-fluid">
+
+    <!-- Page Header -->
+    <div class="mb-4">
+
+        <h2 class="fw-bold mb-1">
+            Excel Marks Management
+        </h2>
+
+        <p class="text-muted mb-0">
+            Download subject-wise Excel templates and upload student marks in bulk.
+        </p>
+
+    </div>
+
+
+    <!-- Information Cards -->
+    <div class="row g-4 mb-4">
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="rounded-3 bg-primary bg-opacity-10
+                                p-3 d-inline-block mb-3">
+
+                        <i class="bi bi-calendar-check-fill
+                                  text-primary fs-3"></i>
+
+                    </div>
+
+                    <h5 class="fw-bold">Select Semester</h5>
+
+                    <p class="text-muted mb-0">
+                        Choose the academic semester for which
+                        marks need to be uploaded.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="rounded-3 bg-success bg-opacity-10
+                                p-3 d-inline-block mb-3">
+
+                        <i class="bi bi-file-earmark-excel-fill
+                                  text-success fs-3"></i>
+
+                    </div>
+
+                    <h5 class="fw-bold">Download Template</h5>
+
+                    <p class="text-muted mb-0">
+                        Generate the correct Excel format
+                        for your selected subject.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-md-4">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-body p-4">
+
+                    <div class="rounded-3 bg-info bg-opacity-10
+                                p-3 d-inline-block mb-3">
+
+                        <i class="bi bi-cloud-arrow-up-fill
+                                  text-info fs-3"></i>
+
+                    </div>
+
+                    <h5 class="fw-bold">Upload Marks</h5>
+
+                    <p class="text-muted mb-0">
+                        Upload the completed Excel file
+                        to update student marks.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <div class="row g-4">
+
+        <!-- Semester and Subject Selection -->
+        <div class="col-lg-5">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-header bg-white border-0 p-4">
+
+                    <h5 class="fw-bold mb-1">
+
+                        <i class="bi bi-sliders text-primary me-2"></i>
+                        Academic Selection
+
+                    </h5>
+
+                    <small class="text-muted">
+                        Choose the semester and subject.
+                    </small>
+
+                </div>
+
+
+                <div class="card-body p-4">
+
+                    <form method="GET"
+                          action="{{ url_for('download_marks_template') }}"
+                          id="downloadForm">
+
+                        <!-- Semester -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                <i class="bi bi-calendar3 me-2 text-primary"></i>
+                                Select Semester
+
+                            </label>
+
+                            <select name="semester_id"
+                                    id="semesterSelect"
+                                    class="form-select form-select-lg"
+                                    required>
+
+                                <option value="">
+                                    Choose Semester
+                                </option>
+
+                                {% for semester in semesters %}
+
+                                <option value="{{ semester.id }}">
+
+                                    {{ semester.academic_year }} -
+                                    {{ semester.semester_name }}
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                        </div>
+
+
+                        <!-- Subject -->
+                        <div class="mb-4">
+
+                            <label class="form-label fw-semibold">
+
+                                <i class="bi bi-book me-2 text-primary"></i>
+                                Select Subject / Lab
+
+                            </label>
+
+                            <select name="subject_id"
+                                    id="subjectSelect"
+                                    class="form-select form-select-lg"
+                                    required
+                                    disabled>
+
+                                <option value="">
+                                    First select a semester
+                                </option>
+
+                                {% for subject in subjects %}
+
+                                <option value="{{ subject.id }}"
+                                        data-semester="{{ subject.semester_id }}">
+
+                                    {{ subject.subject_name }}
+                                    ({{ subject.subject_type }})
+
+                                </option>
+
+                                {% endfor %}
+
+                            </select>
+
+                            <small class="text-muted">
+                                Only subjects belonging to the selected semester will appear.
+                            </small>
+
+                        </div>
+
+
+                        <!-- Download -->
+                        <button type="submit"
+                                class="btn btn-primary w-100 py-3">
+
+                            <i class="bi bi-download me-2"></i>
+                            Download Excel Template
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- Upload Section -->
+        <div class="col-lg-7">
+
+            <div class="card border-0 shadow-sm rounded-4 h-100">
+
+                <div class="card-header bg-white border-0 p-4">
+
+                    <h5 class="fw-bold mb-1">
+
+                        <i class="bi bi-cloud-upload text-success me-2"></i>
+                        Upload Student Marks
+
+                    </h5>
+
+                    <small class="text-muted">
+                        Upload your completed Excel spreadsheet.
+                    </small>
+
+                </div>
+
+
+                <div class="card-body p-4">
+
+                    <form method="POST"
+                          action="{{ url_for('upload_marks_excel') }}"
+                          enctype="multipart/form-data"
+                          id="uploadForm">
+
+                        <input type="hidden"
+                               name="semester_id"
+                               id="uploadSemester">
+
+                        <input type="hidden"
+                               name="subject_id"
+                               id="uploadSubject">
+
+
+                        <!-- Upload Area -->
+                        <label for="excelFile"
+                               class="w-100 text-center rounded-4 p-5 mb-4"
+                               style="border:2px dashed #b8c5d6;
+                                      background:#f8faff;
+                                      cursor:pointer;">
+
+                            <i class="bi bi-file-earmark-spreadsheet
+                                      display-3 text-success"></i>
+
+                            <h5 class="fw-bold mt-3">
+                                Select Marks Excel File
+                            </h5>
+
+                            <p class="text-muted mb-2">
+                                Click here to browse your computer.
+                            </p>
+
+                            <span class="badge bg-success bg-opacity-10
+                                         text-success px-3 py-2">
+
+                                XLSX FORMAT
+
+                            </span>
+
+                        </label>
+
+
+                        <input type="file"
+                               class="form-control mb-3"
+                               accept=".xlsx"
+                               name="excel_file"
+                               id="excelFile"
+                               required>
+
+
+                        <!-- File Information -->
+                        <div id="fileInfo"
+                             class="alert alert-success d-none">
+
+                            <i class="bi bi-file-earmark-excel me-2"></i>
+
+                            <span id="fileName"></span>
+
+                        </div>
+
+
+                        <!-- Selected Academic Details -->
+                        <div class="alert alert-light border rounded-3 mb-4">
+
+                            <h6 class="fw-bold mb-2">
+                                Upload Destination
+                            </h6>
+
+                            <p class="mb-1">
+                                <strong>Semester:</strong>
+                                <span id="selectedSemester">
+                                    Not selected
+                                </span>
+                            </p>
+
+                            <p class="mb-0">
+                                <strong>Subject:</strong>
+                                <span id="selectedSubject">
+                                    Not selected
+                                </span>
+                            </p>
+
+                        </div>
+
+
+                        <button type="submit"
+                                class="btn btn-success w-100 py-3">
+
+                            <i class="bi bi-upload me-2"></i>
+                            Upload Marks
+
+                        </button>
+
+                    </form>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- Instructions -->
+    <div class="card border-0 shadow-sm rounded-4 mt-4">
+
+        <div class="card-body p-4">
+
+            <h5 class="fw-bold mb-3">
+
+                <i class="bi bi-info-circle-fill text-primary me-2"></i>
+                Important Upload Instructions
+
+            </h5>
+
+            <div class="row g-3">
+
+                <div class="col-md-6">
+
+                    <p>
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Select the correct semester and subject.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Download the template before entering marks.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Do not modify the Excel column headers.
+                    </p>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <p>
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Upload only .xlsx files.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Verify student roll numbers.
+                    </p>
+
+                    <p>
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+                        Verify marks before uploading.
+                    </p>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- JavaScript -->
+<script>
+
+const semesterSelect = document.getElementById("semesterSelect");
+
+const subjectSelect = document.getElementById("subjectSelect");
+
+const uploadForm = document.getElementById("uploadForm");
+
+const excelFile = document.getElementById("excelFile");
+
+
+// Filter subjects according to semester
+
+function filterSubjects() {
+
+    const selectedSemester = semesterSelect.value;
+
+    let availableSubjects = 0;
+
+    subjectSelect.value = "";
+
+    for (let option of subjectSelect.options) {
+
+        if (option.value === "") {
+
+            option.hidden = false;
+
+            continue;
+
+        }
+
+        const matches =
+            option.dataset.semester === selectedSemester;
+
+        option.hidden = !matches;
+
+        if (matches) {
+            availableSubjects++;
+        }
+
+    }
+
+    subjectSelect.disabled = !selectedSemester;
+
+    if (!selectedSemester) {
+
+        subjectSelect.options[0].text =
+            "First select a semester";
+
+    }
+
+    else if (availableSubjects === 0) {
+
+        subjectSelect.options[0].text =
+            "No subjects available";
+
+    }
+
+    else {
+
+        subjectSelect.options[0].text =
+            "Choose Subject";
+
+    }
+
+    updateDestination();
+
+}
+
+
+// Update destination information
+
+function updateDestination() {
+
+    const semesterOption =
+        semesterSelect.options[semesterSelect.selectedIndex];
+
+    const subjectOption =
+        subjectSelect.options[subjectSelect.selectedIndex];
+
+    document.getElementById("selectedSemester").textContent =
+        semesterSelect.value
+        ? semesterOption.text.trim()
+        : "Not selected";
+
+    document.getElementById("selectedSubject").textContent =
+        subjectSelect.value
+        ? subjectOption.text.trim()
+        : "Not selected";
+
+}
+
+
+// Semester change
+
+semesterSelect.addEventListener("change", function() {
+
+    filterSubjects();
+
+});
+
+
+// Subject change
+
+subjectSelect.addEventListener("change", function() {
+
+    updateDestination();
+
+});
+
+
+// File selection
+
+excelFile.addEventListener("change", function() {
+
+    const fileInfo = document.getElementById("fileInfo");
+
+    const fileName = document.getElementById("fileName");
+
+    if (this.files.length > 0) {
+
+        const file = this.files[0];
+
+        if (!file.name.toLowerCase().endsWith(".xlsx")) {
+
+            alert("Please select a valid .xlsx Excel file.");
+
+            this.value = "";
+
+            fileInfo.classList.add("d-none");
+
+            return;
+
+        }
+
+        fileName.textContent = file.name;
+
+        fileInfo.classList.remove("d-none");
+
+    }
+
+    else {
+
+        fileInfo.classList.add("d-none");
+
+    }
+
+});
+
+
+// Upload form validation
+
+uploadForm.addEventListener("submit", function(event) {
+
+    if (!semesterSelect.value || !subjectSelect.value) {
+
+        event.preventDefault();
+
+        alert("Please select a semester and subject first.");
+
+        return;
+
+    }
+
+    if (!excelFile.files.length) {
+
+        event.preventDefault();
+
+        alert("Please select an Excel file.");
+
+        return;
+
+    }
+
+    if (!excelFile.files[0].name.toLowerCase().endsWith(".xlsx")) {
+
+        event.preventDefault();
+
+        alert("Only .xlsx files are supported.");
+
+        return;
+
+    }
+
+    document.getElementById("uploadSemester").value =
+        semesterSelect.value;
+
+    document.getElementById("uploadSubject").value =
+        subjectSelect.value;
+
+});
+
+
+// Initial setup
+
+filterSubjects();
+
+</script>
+
+{% endblock %}

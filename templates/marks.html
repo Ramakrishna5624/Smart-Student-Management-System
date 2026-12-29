@@ -1,0 +1,980 @@
+{% extends "base.html" %}
+
+{% block title %}Student Marks Management | Smart SMS{% endblock %}
+
+{% block heading %}Student Marks Management{% endblock %}
+
+{% block content %}
+
+<style>
+
+/* PAGE HEADER */
+
+.marks-header {
+    background: linear-gradient(135deg, #312e81, #4338ca, #6366f1);
+    color: white;
+    padding: 28px;
+    border-radius: 18px;
+    margin-bottom: 25px;
+    position: relative;
+    overflow: hidden;
+    box-shadow: 0 8px 25px rgba(67, 56, 202, 0.15);
+}
+
+.marks-header h3 {
+    font-weight: 750;
+    margin-bottom: 8px;
+}
+
+.marks-header p {
+    opacity: 0.85;
+    margin-bottom: 0;
+}
+
+.marks-header-icon {
+    position: absolute;
+    right: 35px;
+    top: 10px;
+    font-size: 90px;
+    opacity: 0.12;
+}
+
+/* FORM CARD */
+
+.marks-form-card {
+    background: white;
+    border: 1px solid #edf0f5;
+    border-radius: 18px;
+    padding: 28px;
+    box-shadow: 0 4px 18px rgba(0, 0, 0, 0.035);
+}
+
+/* SECTION HEADINGS */
+
+.marks-section-title {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 17px;
+    font-weight: 700;
+    color: #26324b;
+    margin-bottom: 20px;
+}
+
+.marks-section-icon {
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: #eef2ff;
+    color: #4f46e5;
+    border-radius: 11px;
+    font-size: 18px;
+}
+
+.marks-section {
+    padding-bottom: 25px;
+    margin-bottom: 25px;
+    border-bottom: 1px solid #edf0f5;
+}
+
+/* FORM ELEMENTS */
+
+.form-label {
+    font-size: 13px;
+    font-weight: 650;
+    color: #374151;
+    margin-bottom: 8px;
+}
+
+.form-control {
+    min-height: 46px;
+    border-radius: 10px;
+    border: 1px solid #dce2ec;
+    padding: 10px 13px;
+    font-size: 13px;
+}
+
+.form-control:focus {
+    border-color: #6366f1;
+    box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.1);
+}
+
+textarea.form-control {
+    min-height: 90px;
+}
+
+.form-hint {
+    color: #8992a3;
+    font-size: 12px;
+    margin-top: 7px;
+}
+
+/* ASSESSMENT PANELS */
+
+.assessment-panel {
+    background: #f8faff;
+    border: 1px solid #e7ebf5;
+    border-radius: 14px;
+    padding: 22px;
+    margin-top: 18px;
+}
+
+.assessment-panel h5 {
+    color: #26324b;
+    font-size: 16px;
+    font-weight: 700;
+    margin-bottom: 18px;
+}
+
+.assessment-panel h6 {
+    color: #374151;
+    font-weight: 700;
+    margin-bottom: 15px;
+}
+
+.assessment-divider {
+    border-color: #e1e7f0;
+    margin: 22px 0;
+}
+
+.mid-panel {
+    background: white;
+    border: 1px solid #e5eaf2;
+    border-radius: 12px;
+    padding: 18px;
+    margin-bottom: 20px;
+}
+
+.mid-status {
+    background: #eef2ff;
+    padding: 15px;
+    border-radius: 10px;
+    margin-bottom: 18px;
+}
+
+/* INFO BOX */
+
+.info-box {
+    background: #eef6ff;
+    border-left: 4px solid #3b82f6;
+    padding: 14px 16px;
+    border-radius: 8px;
+    color: #475569;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-bottom: 18px;
+}
+
+.warning-box {
+    background: #fff8e8;
+    border-left: 4px solid #f59e0b;
+    padding: 14px 16px;
+    border-radius: 8px;
+    color: #795414;
+    font-size: 13px;
+    line-height: 1.6;
+    margin-top: 15px;
+}
+
+/* ATTENDANCE */
+
+.attendance-box {
+    background: #f0fdf4;
+    border: 1px solid #dcfce7;
+    padding: 20px;
+    border-radius: 13px;
+}
+
+/* BUTTONS */
+
+.btn-save-marks {
+    background: linear-gradient(135deg, #4338ca, #6366f1);
+    color: white;
+    border: none;
+    padding: 12px 28px;
+    border-radius: 10px;
+    font-weight: 700;
+    transition: 0.25s ease;
+}
+
+.btn-save-marks:hover {
+    background: #3730a3;
+    color: white;
+    transform: translateY(-2px);
+    box-shadow: 0 7px 16px rgba(79, 70, 229, 0.2);
+}
+
+/* RESPONSIVE */
+
+@media(max-width: 768px) {
+
+    .marks-header {
+        padding: 22px;
+    }
+
+    .marks-header-icon {
+        right: 15px;
+        font-size: 60px;
+    }
+
+    .marks-form-card {
+        padding: 18px;
+    }
+
+    .assessment-panel {
+        padding: 15px;
+    }
+
+}
+
+</style>
+
+
+<!-- PAGE HEADER -->
+
+<div class="marks-header">
+
+    <div class="marks-header-icon">
+        <i class="bi bi-journal-check"></i>
+    </div>
+
+    <h3>
+        <i class="bi bi-pencil-square me-2"></i>
+        Student Marks Management
+    </h3>
+
+    <p>
+        Enter and manage student examination marks, internal assessments,
+        external examinations and attendance.
+    </p>
+
+</div>
+
+
+<!-- MAIN FORM CARD -->
+
+<div class="marks-form-card">
+
+    <form method="POST" action="{{ url_for('add_marks') }}">
+
+        <!-- STUDENT AND SUBJECT SELECTION -->
+
+        <div class="marks-section">
+
+            <div class="marks-section-title">
+
+                <div class="marks-section-icon">
+                    <i class="bi bi-person-lines-fill"></i>
+                </div>
+
+                Student & Subject Information
+
+            </div>
+
+            <div class="row g-3">
+
+                <!-- STUDENT -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Select Student
+                    </label>
+
+                    <select name="student_id"
+                            class="form-control"
+                            required>
+
+                        <option value="">
+                            Select Student
+                        </option>
+
+                        {% for student in students %}
+
+                        <option value="{{ student.id }}">
+
+                            {{ student.roll_number }} - {{ student.name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <div class="form-hint">
+                        Select the student whose marks you want to enter.
+                    </div>
+
+                </div>
+
+
+                <!-- SUBJECT -->
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Select Subject / Lab
+                    </label>
+
+                    <select name="subject_id"
+                            id="subjectSelect"
+                            class="form-control"
+                            required>
+
+                        <option value="">
+                            Select Subject
+                        </option>
+
+                        {% for subject in subjects %}
+
+                        <option value="{{ subject.id }}"
+                                data-type="{{ subject.subject_type }}"
+                                data-internal="{{ subject.max_internal_marks }}"
+                                data-external="{{ subject.max_external_marks }}">
+
+                            {{ subject.subject_name }}
+                            ({{ subject.subject_type }})
+                            - {{ subject.semester.semester_name }}
+
+                        </option>
+
+                        {% endfor %}
+
+                    </select>
+
+                    <div class="form-hint">
+                        Select a Theory subject or Laboratory subject.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- THEORY SECTION -->
+
+        <div id="theoryFields" style="display:none;">
+
+            <div class="marks-section-title">
+
+                <div class="marks-section-icon">
+                    <i class="bi bi-journal-text"></i>
+                </div>
+
+                Theory Internal Assessment
+
+            </div>
+
+
+            <!-- MID 1 -->
+
+            <div class="assessment-panel">
+
+                <h5>
+                    <i class="bi bi-1-circle-fill text-primary me-2"></i>
+                    Mid-1 Examination
+                </h5>
+
+                <div class="mid-status">
+
+                    <label class="form-label">
+                        Mid-1 Examination Status
+                    </label>
+
+                    <select name="mid1_status"
+                            id="mid1Status"
+                            class="form-control">
+
+                        <option value="not_entered">
+                            Not Entered
+                        </option>
+
+                        <option value="completed">
+                            Completed
+                        </option>
+
+                        <option value="absent">
+                            Absent
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div id="mid1MarksFields">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Mid-1 Exam Marks (Out of 25)
+                            </label>
+
+                            <input type="number"
+                                   name="mid1_exam_marks"
+                                   class="form-control"
+                                   min="0"
+                                   max="25"
+                                   step="0.01">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Mid-1 Assignment Marks (Out of 5)
+                            </label>
+
+                            <input type="number"
+                                   name="mid1_assignment_marks"
+                                   class="form-control"
+                                   min="0"
+                                   max="5"
+                                   step="0.01">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- MID 2 -->
+
+            <div class="assessment-panel">
+
+                <h5>
+                    <i class="bi bi-2-circle-fill text-primary me-2"></i>
+                    Mid-2 Examination
+                </h5>
+
+                <div class="mid-status">
+
+                    <label class="form-label">
+                        Mid-2 Examination Status
+                    </label>
+
+                    <select name="mid2_status"
+                            id="mid2Status"
+                            class="form-control">
+
+                        <option value="not_entered">
+                            Not Entered
+                        </option>
+
+                        <option value="completed">
+                            Completed
+                        </option>
+
+                        <option value="absent">
+                            Absent
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <div id="mid2MarksFields">
+
+                    <div class="row g-3">
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Mid-2 Exam Marks (Out of 25)
+                            </label>
+
+                            <input type="number"
+                                   name="mid2_exam_marks"
+                                   class="form-control"
+                                   min="0"
+                                   max="25"
+                                   step="0.01">
+
+                        </div>
+
+                        <div class="col-md-6">
+
+                            <label class="form-label">
+                                Mid-2 Assignment Marks (Out of 5)
+                            </label>
+
+                            <input type="number"
+                                   name="mid2_assignment_marks"
+                                   class="form-control"
+                                   min="0"
+                                   max="5"
+                                   step="0.01">
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+
+            <!-- INTERNAL CALCULATION -->
+
+            <div class="assessment-panel">
+
+                <h5>
+                    <i class="bi bi-calculator-fill text-primary me-2"></i>
+                    Internal Marks Calculation
+                </h5>
+
+                <div class="info-box">
+
+                    <i class="bi bi-info-circle-fill me-2"></i>
+
+                    <strong>Automatic Internal Calculation:</strong>
+
+                    <br>
+
+                    (Mid-1 Total + Mid-2 Total) / 2
+
+                    <br>
+
+                    Maximum internal marks are determined by the subject configuration.
+
+                </div>
+
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Internal Marks Entry Method
+                    </label>
+
+                    <select name="internal_marks_source"
+                            id="internalSource"
+                            class="form-control">
+
+                        <option value="auto">
+                            Automatic Calculation
+                        </option>
+
+                        <option value="teacher">
+                            Teacher Manual Override
+                        </option>
+
+                    </select>
+
+                </div>
+
+
+                <!-- TEACHER OVERRIDE -->
+
+                <div id="teacherOverrideFields"
+                     style="display:none;">
+
+                    <div class="warning-box mb-3">
+
+                        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+
+                        Manual override should be used only when necessary.
+                        A reason must be provided for the change.
+
+                    </div>
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Teacher Assigned Internal Marks
+                        </label>
+
+                        <input type="number"
+                               name="teacher_internal_marks"
+                               id="teacherInternalMarks"
+                               class="form-control"
+                               min="0"
+                               step="0.01">
+
+                    </div>
+
+
+                    <div class="mb-3">
+
+                        <label class="form-label">
+                            Reason for Manual Override
+                        </label>
+
+                        <textarea name="override_reason"
+                                  class="form-control"
+                                  rows="3"
+                                  placeholder="Enter reason for changing internal marks"></textarea>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- LAB SECTION -->
+
+        <div id="labFields"
+             style="display:none;">
+
+            <div class="marks-section-title mt-4">
+
+                <div class="marks-section-icon">
+                    <i class="bi bi-pc-display"></i>
+                </div>
+
+                Laboratory Examination
+
+            </div>
+
+            <div class="assessment-panel">
+
+                <h5>
+                    <i class="bi bi-flask-fill text-primary me-2"></i>
+                    Lab Internal Assessment
+                </h5>
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        Lab Internal Marks
+                    </label>
+
+                    <input type="number"
+                           name="internal_marks"
+                           id="labInternalMarks"
+                           class="form-control"
+                           min="0"
+                           step="0.01">
+
+                </div>
+
+                <div class="info-box">
+
+                    <i class="bi bi-info-circle-fill me-2"></i>
+
+                    Lab internal assessment is conducted during the semester.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- EXTERNAL MARKS -->
+
+        <div id="externalFields"
+             style="display:none;">
+
+            <div class="marks-section-title mt-4">
+
+                <div class="marks-section-icon">
+                    <i class="bi bi-file-earmark-text-fill"></i>
+                </div>
+
+                Semester-End External Examination
+
+            </div>
+
+            <div class="assessment-panel">
+
+                <div class="mb-3">
+
+                    <label class="form-label">
+                        External Examination Marks
+                    </label>
+
+                    <input type="number"
+                           name="external_marks"
+                           id="externalMarks"
+                           class="form-control"
+                           min="0"
+                           step="0.01"
+                           placeholder="Leave blank until semester-end examination">
+
+                </div>
+
+                <div class="info-box">
+
+                    <i class="bi bi-info-circle-fill me-2"></i>
+
+                    <strong>Theory:</strong> External maximum is configured for the subject.
+
+                    <br>
+
+                    <strong>Lab:</strong> External maximum is configured for the subject.
+
+                    <br><br>
+
+                    Enter semester-end marks after the external examination is completed.
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- ATTENDANCE -->
+
+        <div class="marks-section mt-4">
+
+            <div class="marks-section-title">
+
+                <div class="marks-section-icon">
+                    <i class="bi bi-calendar-check-fill"></i>
+                </div>
+
+                Student Attendance
+
+            </div>
+
+            <div class="attendance-box">
+
+                <div class="row align-items-center">
+
+                    <div class="col-md-8">
+
+                        <label class="form-label">
+                            Attendance Percentage
+                        </label>
+
+                        <input type="number"
+                               name="attendance_percentage"
+                               class="form-control"
+                               min="0"
+                               max="100"
+                               step="0.01"
+                               value="0">
+
+                        <div class="form-hint">
+                            Enter the student's attendance percentage between 0 and 100.
+                        </div>
+
+                    </div>
+
+                    <div class="col-md-4 text-center mt-3 mt-md-0">
+
+                        <i class="bi bi-calendar2-check-fill text-success"
+                           style="font-size: 38px;"></i>
+
+                        <div class="small text-muted mt-2">
+                            Attendance Record
+                        </div>
+
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SAVE BUTTON -->
+
+        <div class="d-flex flex-wrap gap-2">
+
+            <button type="submit"
+                    class="btn btn-save-marks">
+
+                <i class="bi bi-check-circle-fill me-2"></i>
+                Save Student Marks
+
+            </button>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+<!-- JAVASCRIPT -->
+
+<script>
+
+const subjectSelect = document.getElementById("subjectSelect");
+
+const theoryFields = document.getElementById("theoryFields");
+const labFields = document.getElementById("labFields");
+const externalFields = document.getElementById("externalFields");
+
+const mid1Status = document.getElementById("mid1Status");
+const mid2Status = document.getElementById("mid2Status");
+
+const mid1MarksFields = document.getElementById("mid1MarksFields");
+const mid2MarksFields = document.getElementById("mid2MarksFields");
+
+const internalSource = document.getElementById("internalSource");
+
+const teacherOverrideFields =
+    document.getElementById("teacherOverrideFields");
+
+const teacherInternalMarks =
+    document.getElementById("teacherInternalMarks");
+
+const labInternalMarks =
+    document.getElementById("labInternalMarks");
+
+const externalMarks =
+    document.getElementById("externalMarks");
+
+
+function setSectionEnabled(section, enabled) {
+
+    section.querySelectorAll("input, select, textarea").forEach(
+        field => {
+
+            field.disabled = !enabled;
+
+        }
+    );
+
+}
+
+
+function updateMidFields() {
+
+    const mid1Completed = mid1Status.value === "completed";
+
+    const mid2Completed = mid2Status.value === "completed";
+
+
+    mid1MarksFields.style.display =
+        mid1Completed ? "block" : "none";
+
+    mid2MarksFields.style.display =
+        mid2Completed ? "block" : "none";
+
+
+    setSectionEnabled(mid1MarksFields, mid1Completed);
+
+    setSectionEnabled(mid2MarksFields, mid2Completed);
+
+}
+
+
+function updateInternalMethod() {
+
+    const manual = internalSource.value === "teacher";
+
+
+    teacherOverrideFields.style.display =
+        manual ? "block" : "none";
+
+
+    setSectionEnabled(teacherOverrideFields, manual);
+
+
+    teacherInternalMarks.required = manual;
+
+}
+
+
+function updateAssessmentFields() {
+
+    const option =
+        subjectSelect.options[subjectSelect.selectedIndex];
+
+    const type = option.dataset.type;
+
+
+    const hasSubject =
+        type === "Theory" || type === "Lab";
+
+
+    theoryFields.style.display =
+        type === "Theory" ? "block" : "none";
+
+
+    labFields.style.display =
+        type === "Lab" ? "block" : "none";
+
+
+    externalFields.style.display =
+        hasSubject ? "block" : "none";
+
+
+    setSectionEnabled(
+        theoryFields,
+        type === "Theory"
+    );
+
+
+    setSectionEnabled(
+        labFields,
+        type === "Lab"
+    );
+
+
+    setSectionEnabled(
+        externalFields,
+        hasSubject
+    );
+
+
+    if (hasSubject) {
+
+        const maxInternal = option.dataset.internal;
+
+        const maxExternal = option.dataset.external;
+
+
+        teacherInternalMarks.max = maxInternal;
+
+        labInternalMarks.max = maxInternal;
+
+        externalMarks.max = maxExternal;
+
+    }
+
+
+    updateMidFields();
+
+    updateInternalMethod();
+
+}
+
+
+subjectSelect.addEventListener(
+    "change",
+    updateAssessmentFields
+);
+
+
+mid1Status.addEventListener(
+    "change",
+    updateMidFields
+);
+
+
+mid2Status.addEventListener(
+    "change",
+    updateMidFields
+);
+
+
+internalSource.addEventListener(
+    "change",
+    updateInternalMethod
+);
+
+
+updateAssessmentFields();
+
+</script>
+
+{% endblock %}

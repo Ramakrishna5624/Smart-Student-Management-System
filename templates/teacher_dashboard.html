@@ -1,0 +1,215 @@
+{% extends "base.html" %}
+
+{% block title %}Teacher Dashboard | Smart SMS{% endblock %}
+
+{% block heading %}Teacher Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+    .teacher-hero {
+        background: linear-gradient(120deg, #253b80, #5368d8);
+        color: white;
+        padding: 30px;
+        border-radius: 16px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 22px rgba(45, 65, 145, 0.15);
+    }
+
+    .teacher-stat-card {
+        background: white;
+        border: 1px solid #edf0f5;
+        border-radius: 15px;
+        padding: 24px;
+        height: 100%;
+        box-shadow: 0 4px 15px rgba(30, 41, 59, 0.04);
+        transition: all 0.25s ease;
+    }
+
+    .teacher-stat-card:hover {
+        transform: translateY(-5px);
+        box-shadow: 0 10px 25px rgba(30, 41, 59, 0.09);
+    }
+
+    .teacher-icon {
+        width: 52px;
+        height: 52px;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 23px;
+        margin-bottom: 18px;
+    }
+
+    .teacher-stat-card h2 {
+        font-size: 30px;
+        font-weight: 750;
+        color: #263451;
+        margin-bottom: 5px;
+    }
+
+    .teacher-stat-card h6 {
+        color: #8490a5;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .teacher-info-card {
+        background: white;
+        border: 1px solid #edf0f5;
+        border-radius: 15px;
+        padding: 24px;
+        margin-top: 25px;
+    }
+</style>
+
+
+<!-- Welcome Header -->
+<div class="teacher-hero">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <div>
+
+            <h3 class="fw-bold mb-2">
+                <i class="bi bi-person-workspace me-2"></i>
+                Teacher Dashboard
+            </h3>
+
+            <p class="mb-0 opacity-75">
+                Welcome to Smart SMS. Manage student information and academic activities.
+            </p>
+
+        </div>
+
+        <div>
+            <span class="badge bg-light text-primary px-3 py-2">
+                <i class="bi bi-shield-check me-1"></i>
+                Teacher Portal
+            </span>
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Statistics -->
+<div class="row g-4">
+
+    <!-- Total Students -->
+    <div class="col-md-4">
+
+        <div class="teacher-stat-card">
+
+            <div class="teacher-icon"
+                 style="background:#edf0ff;color:#4056c5;">
+
+                <i class="bi bi-people-fill"></i>
+
+            </div>
+
+            <h2>{{ total_students }}</h2>
+
+            <h6 class="mb-0">Total Students</h6>
+
+            <small class="text-muted">
+                Registered student records
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- Total Classes -->
+    <div class="col-md-4">
+
+        <div class="teacher-stat-card">
+
+            <div class="teacher-icon"
+                 style="background:#e3f8f1;color:#168568;">
+
+                <i class="bi bi-building"></i>
+
+            </div>
+
+            <h2>{{ total_classes }}</h2>
+
+            <h6 class="mb-0">Total Classes</h6>
+
+            <small class="text-muted">
+                Academic classes available
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <!-- Total Subjects -->
+    <div class="col-md-4">
+
+        <div class="teacher-stat-card">
+
+            <div class="teacher-icon"
+                 style="background:#fff2e5;color:#d98227;">
+
+                <i class="bi bi-journal-bookmark-fill"></i>
+
+            </div>
+
+            <h2>{{ total_subjects }}</h2>
+
+            <h6 class="mb-0">Total Subjects</h6>
+
+            <small class="text-muted">
+                Registered subjects and labs
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- Information Section -->
+<div class="teacher-info-card">
+
+    <div class="d-flex align-items-center gap-3 mb-3">
+
+        <div class="teacher-icon mb-0"
+             style="background:#edf0ff;color:#4056c5;">
+
+            <i class="bi bi-info-circle-fill"></i>
+
+        </div>
+
+        <div>
+
+            <h5 class="fw-bold mb-1">
+                Academic Overview
+            </h5>
+
+            <p class="text-muted small mb-0">
+                Summary of the academic information available in Smart SMS.
+            </p>
+
+        </div>
+
+    </div>
+
+    <hr>
+
+    <p class="text-muted mb-0" style="font-size:14px;">
+
+        Use the navigation menu to access student records, enter marks,
+        review academic reports and monitor student performance.
+
+    </p>
+
+</div>
+
+{% endblock %}

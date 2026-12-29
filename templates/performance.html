@@ -1,0 +1,842 @@
+?variant="standard" title="performance.html" id="73519"
+{% extends "base.html" %}
+
+{% block title %}Student Performance Analysis | Smart SMS{% endblock %}
+
+{% block heading %}Student Performance Analysis{% endblock %}
+
+{% block content %}
+
+<style>
+    .performance-hero {
+        background: linear-gradient(120deg, #172554, #3730a3, #6366f1);
+        color: white;
+        padding: 28px;
+        border-radius: 18px;
+        margin-bottom: 24px;
+        box-shadow: 0 8px 25px rgba(55, 48, 163, 0.15);
+    }
+
+    .performance-hero h3 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .performance-card {
+        background: #fff;
+        border: 1px solid #e9edf5;
+        border-radius: 16px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    }
+
+    .performance-card h6 {
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .performance-card h3 {
+        font-size: 27px;
+        font-weight: 750;
+        color: #1e293b;
+        margin: 0;
+    }
+
+    .metric-icon {
+        width: 42px;
+        height: 42px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 19px;
+        margin-bottom: 15px;
+    }
+
+    .icon-blue {
+        background: #e0e7ff;
+        color: #4338ca;
+    }
+
+    .icon-green {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .icon-orange {
+        background: #ffedd5;
+        color: #ea580c;
+    }
+
+    .icon-purple {
+        background: #f3e8ff;
+        color: #9333ea;
+    }
+
+    .section-card {
+        background: #fff;
+        border: 1px solid #e9edf5;
+        border-radius: 16px;
+        padding: 24px;
+        margin-top: 22px;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    }
+
+    .section-heading {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 18px;
+    }
+
+    .analysis-badge {
+        display: inline-block;
+        padding: 8px 15px;
+        border-radius: 30px;
+        font-size: 13px;
+        font-weight: 700;
+        background: #e0e7ff;
+        color: #3730a3;
+    }
+
+    .student-info-item {
+        padding: 14px;
+        background: #f8fafc;
+        border-radius: 12px;
+        margin-bottom: 10px;
+    }
+
+    .student-info-item small {
+        display: block;
+        color: #64748b;
+        margin-bottom: 4px;
+    }
+
+    .student-info-item strong {
+        color: #1e293b;
+    }
+
+    .recommendation-item {
+        border: 1px solid #e2e8f0;
+        border-radius: 10px !important;
+        padding: 14px 16px;
+        margin-bottom: 8px;
+        background: #f8fafc;
+    }
+
+    .performance-table thead th {
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 12px;
+        text-transform: uppercase;
+        white-space: nowrap;
+        padding: 14px;
+        border-bottom: 0;
+    }
+
+    .performance-table tbody td {
+        padding: 14px;
+        vertical-align: middle;
+        color: #334155;
+    }
+
+    .marks-pending {
+        color: #dc2626;
+        font-weight: 600;
+        font-size: 12px;
+    }
+
+    .marks-available {
+        color: #15803d;
+        font-weight: 600;
+    }
+
+    .analysis-note {
+        background: #eff6ff;
+        border: 1px solid #bfdbfe;
+        border-radius: 12px;
+        padding: 14px;
+        color: #1e40af;
+        font-size: 13px;
+    }
+
+    .student-select-card {
+        background: white;
+        border: 1px solid #e9edf5;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    }
+</style>
+
+<!-- PAGE INTRODUCTION -->
+
+<div class="performance-hero">
+
+    <h3>
+        <i class="bi bi-graph-up-arrow me-2"></i>
+        Student Performance Intelligence
+    </h3>
+
+    <p class="mb-0 opacity-75">
+        Evaluate academic performance, monitor attendance,
+        identify learning gaps and generate improvement recommendations.
+    </p>
+
+</div>
+
+<!-- STUDENT SELECTION -->
+
+<div class="student-select-card">
+
+    <div class="d-flex align-items-center mb-3">
+
+        <div class="metric-icon icon-blue mb-0 me-3">
+            <i class="bi bi-person-check"></i>
+        </div>
+
+        <div>
+            <h5 class="fw-bold mb-1">Select Student</h5>
+            <p class="text-muted small mb-0">
+                Choose a registered student to analyze academic performance.
+            </p>
+        </div>
+
+    </div>
+
+    <form method="GET" action="{{ url_for('performance') }}">
+
+        <div class="row align-items-end g-3">
+
+            <div class="col-md-9">
+
+                <label class="form-label fw-semibold">
+                    Student
+                </label>
+
+                <select name="student_id"
+                        class="form-select"
+                        required>
+
+                    <option value="">Choose Student</option>
+
+                    {% for student in students %}
+
+                    <option value="{{ student.id }}"
+                        {% if selected_student and selected_student.id == student.id %}selected{% endif %}>
+
+                        {{ student.roll_number }} - {{ student.name }}
+
+                    </option>
+
+                    {% endfor %}
+
+                </select>
+
+            </div>
+
+            <div class="col-md-3">
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+
+                    <i class="bi bi-cpu me-2"></i>
+                    Analyze Performance
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+
+{% if selected_student %}
+
+    {% if analysis %}
+
+    <!-- OVERALL PERFORMANCE METRICS -->
+
+    <div class="row mt-4 g-3">
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="performance-card">
+
+                <div class="metric-icon icon-blue">
+                    <i class="bi bi-award"></i>
+                </div>
+
+                <h6>Overall Performance</h6>
+
+                <h3>
+                    {{ analysis.overall_percentage }}%
+                </h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="performance-card">
+
+                <div class="metric-icon icon-green">
+                    <i class="bi bi-journal-check"></i>
+                </div>
+
+                <h6>Average Internal</h6>
+
+                <h3>
+                    {{ analysis.average_internal if analysis.average_internal is not none else "N/A" }}
+                </h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="performance-card">
+
+                <div class="metric-icon icon-orange">
+                    <i class="bi bi-pencil-square"></i>
+                </div>
+
+                <h6>Average External</h6>
+
+                <h3>
+                    {{ analysis.average_external if analysis.average_external is not none else "N/A" }}
+                </h3>
+
+            </div>
+
+        </div>
+
+        <div class="col-xl-3 col-md-6">
+
+            <div class="performance-card">
+
+                <div class="metric-icon icon-purple">
+                    <i class="bi bi-calendar-check"></i>
+                </div>
+
+                <h6>Average Attendance</h6>
+
+                <h3>
+                    {{ analysis.average_attendance if analysis.average_attendance is not none else "N/A" }}{% if analysis.average_attendance is not none %}%{% endif %}
+                </h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- PERFORMANCE LEVEL -->
+
+    <div class="section-card">
+
+        <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+            <div>
+
+                <h5 class="section-heading mb-2">
+                    <i class="bi bi-bar-chart-line me-2 text-primary"></i>
+                    Academic Performance Level
+                </h5>
+
+                <h3 class="fw-bold text-primary mb-2">
+                    {{ analysis.performance_level }}
+                </h3>
+
+                <p class="text-muted mb-0">
+                    Completed Subjects:
+                    <strong>{{ analysis.subjects_completed }}</strong>
+                </p>
+
+            </div>
+
+            <div class="text-center">
+
+                <span class="analysis-badge">
+                    <i class="bi bi-check-circle me-1"></i>
+                    Performance Evaluated
+                </span>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    {% if ai_analysis %}
+
+    <!-- AI ANALYSIS -->
+
+    <div class="section-card">
+
+        <div class="d-flex align-items-center mb-3">
+
+            <div class="metric-icon icon-purple me-3 mb-0">
+                <i class="bi bi-robot"></i>
+            </div>
+
+            <div>
+
+                <h4 class="fw-bold mb-1">
+                    AI Student Performance Analysis
+                </h4>
+
+                <p class="text-muted small mb-0">
+                    Academic risk assessment and performance insights.
+                </p>
+
+            </div>
+
+        </div>
+
+        <div class="row g-3 mt-2">
+
+            <div class="col-md-4">
+
+                <div class="performance-card">
+
+                    <div class="metric-icon icon-blue">
+                        <i class="bi bi-calculator"></i>
+                    </div>
+
+                    <h6>Average Marks</h6>
+
+                    <h3>
+                        {{ ai_analysis.average_marks }}%
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="performance-card">
+
+                    <div class="metric-icon icon-green">
+                        <i class="bi bi-calendar2-check"></i>
+                    </div>
+
+                    <h6>Average Attendance</h6>
+
+                    <h3>
+                        {{ ai_analysis.average_attendance }}%
+                    </h3>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="performance-card">
+
+                    <div class="metric-icon icon-orange">
+                        <i class="bi bi-shield-exclamation"></i>
+                    </div>
+
+                    <h6>Academic Risk</h6>
+
+                    <h3>
+                        {{ ai_analysis.risk_level }}
+                    </h3>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr class="my-4">
+
+        <!-- PREDICTION -->
+
+        <div class="p-3 rounded-3"
+             style="background:#f8fafc;">
+
+            <h5 class="fw-bold mb-3">
+                <i class="bi bi-lightbulb me-2 text-warning"></i>
+                Performance Prediction
+            </h5>
+
+            <h3 class="text-primary fw-bold">
+                {{ ai_analysis.predicted_performance }}
+            </h3>
+
+            <div class="analysis-note mt-3">
+
+                <i class="bi bi-info-circle me-2"></i>
+
+                This is an initial rule-based academic assessment,
+                not a validated machine-learning prediction.
+
+            </div>
+
+        </div>
+
+        <hr class="my-4">
+
+        <!-- STRONG AND WEAK SUBJECTS -->
+
+        <div class="row g-4">
+
+            <div class="col-md-6">
+
+                <div class="p-3 rounded-3 h-100"
+                     style="background:#f0fdf4;">
+
+                    <h5 class="fw-bold text-success mb-3">
+
+                        <i class="bi bi-trophy me-2"></i>
+                        Strong Subjects
+
+                    </h5>
+
+                    {% if ai_analysis.strong_subjects %}
+
+                        <ul class="mb-0">
+
+                            {% for subject in ai_analysis.strong_subjects %}
+
+                                <li class="mb-2">{{ subject }}</li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    {% else %}
+
+                        <p class="text-muted mb-0">
+                            No strong subjects identified yet.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+            <div class="col-md-6">
+
+                <div class="p-3 rounded-3 h-100"
+                     style="background:#fef2f2;">
+
+                    <h5 class="fw-bold text-danger mb-3">
+
+                        <i class="bi bi-graph-down-arrow me-2"></i>
+                        Subjects Needing Improvement
+
+                    </h5>
+
+                    {% if ai_analysis.weak_subjects %}
+
+                        <ul class="mb-0">
+
+                            {% for subject in ai_analysis.weak_subjects %}
+
+                                <li class="mb-2">{{ subject }}</li>
+
+                            {% endfor %}
+
+                        </ul>
+
+                    {% else %}
+
+                        <p class="text-muted mb-0">
+                            No weak subjects identified yet.
+                        </p>
+
+                    {% endif %}
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <hr class="my-4">
+
+        <!-- RECOMMENDATIONS -->
+
+        <h5 class="fw-bold mb-3">
+
+            <i class="bi bi-stars me-2 text-warning"></i>
+            Personalized Improvement Recommendations
+
+        </h5>
+
+        {% if ai_analysis.recommendations %}
+
+            <div class="list-group">
+
+                {% for recommendation in ai_analysis.recommendations %}
+
+                    <div class="list-group-item recommendation-item">
+
+                        <i class="bi bi-check-circle-fill text-success me-2"></i>
+
+                        {{ recommendation }}
+
+                    </div>
+
+                {% endfor %}
+
+            </div>
+
+        {% else %}
+
+            <p class="text-muted">
+                No recommendations available.
+            </p>
+
+        {% endif %}
+
+    </div>
+
+    {% endif %}
+
+
+    {% else %}
+
+    <div class="alert alert-warning mt-4">
+
+        <i class="bi bi-exclamation-triangle me-2"></i>
+
+        Not enough completed subject marks are available
+        to calculate overall performance.
+
+    </div>
+
+    {% endif %}
+
+
+    <!-- STUDENT INFORMATION -->
+
+    <div class="section-card">
+
+        <h5 class="section-heading">
+
+            <i class="bi bi-person-vcard me-2 text-primary"></i>
+            Student Information
+
+        </h5>
+
+        <div class="row g-3">
+
+            <div class="col-md-4">
+
+                <div class="student-info-item">
+
+                    <small>Student Name</small>
+
+                    <strong>{{ selected_student.name }}</strong>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="student-info-item">
+
+                    <small>Roll Number</small>
+
+                    <strong>{{ selected_student.roll_number }}</strong>
+
+                </div>
+
+            </div>
+
+            <div class="col-md-4">
+
+                <div class="student-info-item">
+
+                    <small>Class</small>
+
+                    <strong>
+                        {{ selected_student.class_name or "Not Available" }}
+                    </strong>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUBJECT-WISE PERFORMANCE -->
+
+    <div class="section-card">
+
+        <h5 class="section-heading">
+
+            <i class="bi bi-table me-2 text-primary"></i>
+            Subject-wise Performance
+
+        </h5>
+
+        {% if performance_data %}
+
+        <div class="table-responsive">
+
+            <table class="table table-hover performance-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Subject</th>
+                        <th>Type</th>
+                        <th>Internal / 30</th>
+                        <th>External / 70</th>
+                        <th>Total / 100</th>
+                        <th>Attendance</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for item in performance_data %}
+
+                    <tr>
+
+                        <td class="fw-semibold">
+                            {{ item.subject }}
+                        </td>
+
+                        <td>
+
+                            {% if item.subject_type == "Theory" %}
+
+                                <span class="badge bg-primary-subtle text-primary">
+                                    Theory
+                                </span>
+
+                            {% else %}
+
+                                <span class="badge bg-info-subtle text-info">
+                                    {{ item.subject_type }}
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if item.internal is not none %}
+
+                                <span class="marks-available">
+                                    {{ item.internal }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="marks-pending">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if item.external is not none %}
+
+                                <span class="marks-available">
+                                    {{ item.external }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="marks-pending">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if item.total is not none %}
+
+                                <strong>{{ item.total }}</strong>
+
+                            {% else %}
+
+                                <span class="marks-pending">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if item.attendance is not none %}
+
+                                <span class="{% if item.attendance < 75 %}text-danger{% else %}text-success{% endif %} fw-semibold">
+
+                                    {{ item.attendance }}%
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    Not Available
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+        {% else %}
+
+        <div class="alert alert-warning mb-0">
+
+            <i class="bi bi-info-circle me-2"></i>
+
+            No marks records are available for this student yet.
+
+        </div>
+
+        {% endif %}
+
+    </div>
+
+{% endif %}
+
+{% endblock %}

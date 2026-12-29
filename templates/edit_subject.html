@@ -1,0 +1,303 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Subject | Smart SMS{% endblock %}
+
+{% block heading %}Edit Subject / Lab{% endblock %}
+
+{% block content %}
+
+<style>
+    .subject-edit-header {
+        background: linear-gradient(135deg, #4338ca, #6366f1);
+        color: white;
+        padding: 28px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+        box-shadow: 0 8px 25px rgba(67, 56, 202, 0.15);
+    }
+
+    .subject-edit-header h3 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .subject-edit-header p {
+        margin-bottom: 0;
+        opacity: 0.85;
+    }
+
+    .subject-form-card {
+        background: #ffffff;
+        border-radius: 18px;
+        padding: 30px;
+        border: 1px solid #e9edf5;
+        box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+    }
+
+    .section-heading {
+        font-size: 17px;
+        font-weight: 700;
+        color: #26324b;
+        margin-bottom: 22px;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #374151;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        min-height: 46px;
+        border-radius: 10px;
+        border: 1px solid #dce2ec;
+        padding: 10px 13px;
+    }
+
+    .form-control:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
+
+    .form-section {
+        padding-bottom: 25px;
+        margin-bottom: 25px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .form-hint {
+        font-size: 12px;
+        color: #8992a3;
+        margin-top: 6px;
+    }
+
+    .btn-update {
+        background: #4f46e5;
+        color: white;
+        border: none;
+        border-radius: 10px;
+        padding: 11px 24px;
+        font-weight: 600;
+    }
+
+    .btn-update:hover {
+        background: #3730a3;
+        color: white;
+    }
+
+    .btn-cancel {
+        border-radius: 10px;
+        padding: 11px 24px;
+        font-weight: 600;
+    }
+</style>
+
+<!-- Page Header -->
+<div class="subject-edit-header">
+
+    <h3>
+        <i class="bi bi-pencil-square me-2"></i>
+        Edit Subject Details
+    </h3>
+
+    <p>
+        Update semester, subject information and examination marks configuration.
+    </p>
+
+</div>
+
+<!-- Edit Subject Form -->
+<div class="subject-form-card">
+
+    <div class="section-heading">
+        <i class="bi bi-journal-bookmark-fill text-primary me-2"></i>
+        Subject Information
+    </div>
+
+    <form method="POST">
+
+        <!-- Semester -->
+        <div class="form-section">
+
+            <label class="form-label">
+                <i class="bi bi-calendar3 me-1 text-primary"></i>
+                Select Semester
+            </label>
+
+            <select name="semester_id"
+                    class="form-control"
+                    required>
+
+                {% for semester in semesters %}
+
+                <option value="{{ semester.id }}"
+                    {% if semester.id == subject.semester_id %}selected{% endif %}>
+
+                    {{ semester.academic_year }} - {{ semester.semester_name }}
+
+                </option>
+
+                {% endfor %}
+
+            </select>
+
+            <div class="form-hint">
+                Select the academic semester to which this subject belongs.
+            </div>
+
+        </div>
+
+        <!-- Subject Details -->
+        <div class="form-section">
+
+            <div class="section-heading">
+                <i class="bi bi-book text-primary me-2"></i>
+                Subject Details
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Subject / Lab Name
+                    </label>
+
+                    <input
+                        type="text"
+                        name="subject_name"
+                        class="form-control"
+                        value="{{ subject.subject_name }}"
+                        placeholder="Enter subject name"
+                        required
+                    >
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Subject Code
+                    </label>
+
+                    <input
+                        type="text"
+                        name="subject_code"
+                        class="form-control"
+                        value="{{ subject.subject_code or '' }}"
+                        placeholder="Enter subject code"
+                    >
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Subject Type
+                    </label>
+
+                    <select name="subject_type"
+                            class="form-control"
+                            required>
+
+                        <option value="Theory"
+                            {% if subject.subject_type == 'Theory' %}selected{% endif %}>
+                            Theory
+                        </option>
+
+                        <option value="Lab"
+                            {% if subject.subject_type == 'Lab' %}selected{% endif %}>
+                            Lab
+                        </option>
+
+                    </select>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Marks Configuration -->
+        <div class="form-section">
+
+            <div class="section-heading">
+                <i class="bi bi-award-fill text-primary me-2"></i>
+                Examination Marks Configuration
+            </div>
+
+            <div class="row">
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Maximum Internal Marks
+                    </label>
+
+                    <input
+                        type="number"
+                        name="max_internal_marks"
+                        class="form-control"
+                        value="{{ subject.max_internal_marks }}"
+                        min="0"
+                        step="0.5"
+                        required
+                    >
+
+                    <div class="form-hint">
+                        Enter the maximum internal examination marks.
+                    </div>
+
+                </div>
+
+                <div class="col-md-6 mb-3">
+
+                    <label class="form-label">
+                        Maximum External Marks
+                    </label>
+
+                    <input
+                        type="number"
+                        name="max_external_marks"
+                        class="form-control"
+                        value="{{ subject.max_external_marks }}"
+                        min="0"
+                        step="0.5"
+                        required
+                    >
+
+                    <div class="form-hint">
+                        Enter the maximum external examination marks.
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Actions -->
+        <div class="d-flex flex-wrap gap-2">
+
+            <button type="submit" class="btn btn-update">
+
+                <i class="bi bi-check-circle me-2"></i>
+                Update Subject
+
+            </button>
+
+            <a href="{{ url_for('subjects') }}"
+               class="btn btn-outline-secondary btn-cancel">
+
+                <i class="bi bi-arrow-left me-2"></i>
+                Cancel
+
+            </a>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}

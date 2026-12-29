@@ -1,0 +1,689 @@
+{% extends "base.html" %}
+
+{% block title %}Student Dashboard | Smart SMS{% endblock %}
+
+{% block heading %}My Academic Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+    .student-hero {
+        background: linear-gradient(120deg, #172554, #3730a3, #6366f1);
+        color: white;
+        padding: 30px;
+        border-radius: 18px;
+        margin-bottom: 24px;
+        box-shadow: 0 8px 25px rgba(55, 48, 163, 0.15);
+    }
+
+    .student-hero h3 {
+        font-weight: 750;
+        margin-bottom: 8px;
+    }
+
+    .student-hero p {
+        opacity: 0.8;
+        margin-bottom: 0;
+    }
+
+    .student-card {
+        background: #fff;
+        border: 1px solid #e9edf5;
+        border-radius: 16px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    }
+
+    .student-card h6 {
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 12px;
+    }
+
+    .student-card h3 {
+        color: #1e293b;
+        font-size: 29px;
+        font-weight: 750;
+        margin: 0;
+    }
+
+    .student-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        margin-bottom: 15px;
+    }
+
+    .icon-blue {
+        background: #e0e7ff;
+        color: #4338ca;
+    }
+
+    .icon-green {
+        background: #dcfce7;
+        color: #15803d;
+    }
+
+    .icon-purple {
+        background: #f3e8ff;
+        color: #9333ea;
+    }
+
+    .profile-card {
+        background: white;
+        border: 1px solid #e9edf5;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    }
+
+    .profile-avatar {
+        width: 58px;
+        height: 58px;
+        border-radius: 16px;
+        background: linear-gradient(135deg, #4f46e5, #818cf8);
+        color: white;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 25px;
+    }
+
+    .profile-detail {
+        background: #f8fafc;
+        padding: 15px;
+        border-radius: 12px;
+        height: 100%;
+    }
+
+    .profile-detail small {
+        display: block;
+        color: #64748b;
+        margin-bottom: 5px;
+    }
+
+    .profile-detail strong {
+        color: #1e293b;
+        font-size: 14px;
+        word-break: break-word;
+    }
+
+    .semester-card {
+        background: white;
+        border: 1px solid #e9edf5;
+        border-radius: 16px;
+        overflow: hidden;
+        margin-bottom: 22px;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+    }
+
+    .semester-header {
+        background: #f8fafc;
+        padding: 19px 22px;
+        border-bottom: 1px solid #e9edf5;
+    }
+
+    .semester-header h5 {
+        font-weight: 700;
+        color: #1e293b;
+        margin: 0;
+    }
+
+    .semester-body {
+        padding: 22px;
+    }
+
+    .semester-percentage {
+        background: #eef2ff;
+        padding: 16px;
+        border-radius: 12px;
+        margin-bottom: 20px;
+    }
+
+    .semester-percentage strong {
+        color: #3730a3;
+    }
+
+    .student-results-table thead th {
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 11px;
+        text-transform: uppercase;
+        padding: 13px;
+        white-space: nowrap;
+        border-bottom: none;
+    }
+
+    .student-results-table tbody td {
+        padding: 13px;
+        vertical-align: middle;
+        font-size: 13px;
+        color: #334155;
+    }
+
+    .result-pending {
+        color: #dc2626;
+        font-weight: 600;
+    }
+
+    .result-available {
+        color: #15803d;
+        font-weight: 600;
+    }
+
+    .report-button {
+        border-radius: 10px;
+        padding: 11px 20px;
+        font-weight: 600;
+    }
+
+    .section-heading {
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 18px;
+    }
+</style>
+
+
+<!-- WELCOME HEADER -->
+
+<div class="student-hero">
+
+    <div class="row align-items-center">
+
+        <div class="col-md-8">
+
+            <h3>
+                <i class="bi bi-mortarboard me-2"></i>
+                Welcome, {{ student.name }}!
+            </h3>
+
+            <p>
+                Track your academic progress, semester results
+                and attendance from your personal student portal.
+            </p>
+
+        </div>
+
+        <div class="col-md-4 text-md-end mt-3 mt-md-0">
+
+            <a href="{{ url_for('student_report_card') }}"
+               class="btn btn-light report-button"
+               target="_blank">
+
+                <i class="bi bi-file-earmark-pdf me-2"></i>
+                Download Report Card
+
+            </a>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- STUDENT PROFILE -->
+
+<div class="profile-card mb-4">
+
+    <div class="d-flex align-items-center mb-4">
+
+        <div class="profile-avatar me-3">
+
+            <i class="bi bi-person-fill"></i>
+
+        </div>
+
+        <div>
+
+            <h5 class="fw-bold mb-1">
+                Student Profile
+            </h5>
+
+            <p class="text-muted small mb-0">
+                Your registered academic information
+            </p>
+
+        </div>
+
+    </div>
+
+
+    <div class="row g-3">
+
+        <div class="col-md-4">
+
+            <div class="profile-detail">
+
+                <small>
+                    <i class="bi bi-person me-1"></i>
+                    Student Name
+                </small>
+
+                <strong>{{ student.name }}</strong>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="profile-detail">
+
+                <small>
+                    <i class="bi bi-card-text me-1"></i>
+                    Roll Number
+                </small>
+
+                <strong>{{ student.roll_number }}</strong>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="profile-detail">
+
+                <small>
+                    <i class="bi bi-building me-1"></i>
+                    Class
+                </small>
+
+                <strong>
+                    {{ student.class_name or 'Not Assigned' }}
+                </strong>
+
+            </div>
+
+        </div>
+
+        <div class="col-md-4">
+
+            <div class="profile-detail">
+
+                <small>
+                    <i class="bi bi-envelope me-1"></i>
+                    Email Address
+                </small>
+
+                <strong>
+                    {{ student.email or 'Not Provided' }}
+                </strong>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- ACADEMIC SUMMARY -->
+
+<div class="row g-3 mb-4">
+
+    <div class="col-md-4">
+
+        <div class="student-card">
+
+            <div class="student-icon icon-blue">
+
+                <i class="bi bi-journal-check"></i>
+
+            </div>
+
+            <h6>Total Marks Records</h6>
+
+            <h3>{{ total_marks }}</h3>
+
+            <small class="text-muted">
+                Recorded academic entries
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="student-card">
+
+            <div class="student-icon icon-green">
+
+                <i class="bi bi-calendar-check"></i>
+
+            </div>
+
+            <h6>Average Attendance</h6>
+
+            <h3>{{ average_attendance }}%</h3>
+
+            <small class="text-muted">
+                Overall recorded attendance
+            </small>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-md-4">
+
+        <div class="student-card">
+
+            <div class="student-icon icon-purple">
+
+                <i class="bi bi-collection"></i>
+
+            </div>
+
+            <h6>Total Semesters</h6>
+
+            <h3>{{ semester_data|length }}</h3>
+
+            <small class="text-muted">
+                Available academic semesters
+            </small>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- SEMESTER-WISE RESULTS -->
+
+<div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-3">
+
+    <div>
+
+        <h4 class="section-heading mb-1">
+            <i class="bi bi-bar-chart-line text-primary me-2"></i>
+            Semester-wise Academic Performance
+        </h4>
+
+        <p class="text-muted small mb-0">
+            Review your subject marks and semester results.
+        </p>
+
+    </div>
+
+</div>
+
+
+{% for semester in semester_data %}
+
+<div class="semester-card">
+
+    <!-- SEMESTER HEADER -->
+
+    <div class="semester-header">
+
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2">
+
+            <div>
+
+                <h5>
+
+                    <i class="bi bi-bookmark-star text-primary me-2"></i>
+
+                    {{ semester.semester_name }}
+
+                    <span class="text-muted fw-normal">
+                        ({{ semester.academic_year }})
+                    </span>
+
+                </h5>
+
+            </div>
+
+            <span class="badge bg-primary-subtle text-primary px-3 py-2">
+
+                {{ semester.completed_subjects }} Completed Subjects
+
+            </span>
+
+        </div>
+
+    </div>
+
+
+    <div class="semester-body">
+
+        <!-- SEMESTER SUMMARY -->
+
+        <div class="semester-percentage">
+
+            <div class="row align-items-center">
+
+                <div class="col-md-6 mb-2 mb-md-0">
+
+                    <small class="text-muted d-block mb-1">
+                        Semester Percentage
+                    </small>
+
+                    {% if semester.percentage is not none %}
+
+                        <h4 class="fw-bold mb-0 text-primary">
+
+                            {{ semester.percentage }}%
+
+                        </h4>
+
+                    {% else %}
+
+                        <strong>
+                            Marks Pending
+                        </strong>
+
+                    {% endif %}
+
+                </div>
+
+                <div class="col-md-6">
+
+                    <small class="text-muted d-block mb-1">
+                        Completed Subjects
+                    </small>
+
+                    <h5 class="fw-bold mb-0">
+
+                        {{ semester.completed_subjects }}
+
+                    </h5>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- SUBJECT RESULTS TABLE -->
+
+        <div class="table-responsive">
+
+            <table class="table table-hover student-results-table">
+
+                <thead>
+
+                    <tr>
+
+                        <th>Subject</th>
+                        <th>Code</th>
+                        <th>Mid-1 Exam</th>
+                        <th>Mid-1 Assignment</th>
+                        <th>Mid-2 Exam</th>
+                        <th>Mid-2 Assignment</th>
+                        <th>Internal</th>
+                        <th>External</th>
+                        <th>Total</th>
+                        <th>Attendance</th>
+
+                    </tr>
+
+                </thead>
+
+                <tbody>
+
+                    {% for subject in semester.subjects %}
+
+                    <tr>
+
+                        <td class="fw-semibold">
+                            {{ subject.subject_name }}
+                        </td>
+
+                        <td>
+                            {{ subject.subject_code or '-' }}
+                        </td>
+
+                        <td>
+                            {{ subject.mid1_exam if subject.mid1_exam is not none else '-' }}
+                        </td>
+
+                        <td>
+                            {{ subject.mid1_assignment if subject.mid1_assignment is not none else '-' }}
+                        </td>
+
+                        <td>
+                            {{ subject.mid2_exam if subject.mid2_exam is not none else '-' }}
+                        </td>
+
+                        <td>
+                            {{ subject.mid2_assignment if subject.mid2_assignment is not none else '-' }}
+                        </td>
+
+                        <td>
+
+                            {% if subject.internal is not none %}
+
+                                <span class="result-available">
+                                    {{ subject.internal }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">-</span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if subject.external is not none %}
+
+                                <span class="result-available">
+                                    {{ subject.external }}
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">-</span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if subject.total is not none %}
+
+                                <strong>
+                                    {{ subject.total }}
+                                </strong>
+
+                            {% else %}
+
+                                <span class="result-pending">
+                                    Pending
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                        <td>
+
+                            {% if subject.attendance is not none %}
+
+                                <span class="{% if subject.attendance < 75 %}text-danger{% else %}text-success{% endif %} fw-semibold">
+
+                                    {{ subject.attendance }}%
+
+                                </span>
+
+                            {% else %}
+
+                                <span class="text-muted">
+                                    -
+                                </span>
+
+                            {% endif %}
+
+                        </td>
+
+                    </tr>
+
+                    {% else %}
+
+                    <tr>
+
+                        <td colspan="10" class="text-center py-4 text-muted">
+
+                            <i class="bi bi-journal-x fs-4 d-block mb-2"></i>
+
+                            No subject records available for this semester.
+
+                        </td>
+
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+
+            </table>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+{% else %}
+
+<!-- EMPTY STATE -->
+
+<div class="student-card text-center py-5">
+
+    <i class="bi bi-journal-x text-secondary"
+       style="font-size:45px;"></i>
+
+    <h5 class="fw-bold mt-3">
+        No Academic Records Available
+    </h5>
+
+    <p class="text-muted mb-0">
+        Your semester and subject results will appear here
+        once academic records are added.
+    </p>
+
+</div>
+
+{% endfor %}
+
+{% endblock %}

@@ -1,0 +1,649 @@
+{% extends "base.html" %}
+
+{% block title %}Admin Dashboard{% endblock %}
+
+{% block heading %}Admin Dashboard{% endblock %}
+
+{% block content %}
+
+<style>
+    .admin-welcome {
+        background: linear-gradient(120deg, #172554, #4338ca);
+        color: white;
+        padding: 30px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+        overflow: hidden;
+    }
+
+    .admin-welcome h3 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .admin-welcome p {
+        color: #dbeafe;
+        margin-bottom: 0;
+    }
+
+    .welcome-icon {
+        font-size: 65px;
+        opacity: 0.2;
+    }
+
+    .admin-stat-card {
+        background: white;
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        padding: 22px;
+        height: 100%;
+        box-shadow: 0 5px 20px rgba(30, 41, 59, 0.04);
+        transition: all 0.25s ease;
+    }
+
+    .admin-stat-card:hover {
+        transform: translateY(-4px);
+        box-shadow: 0 10px 25px rgba(30, 41, 59, 0.09);
+    }
+
+    .admin-stat-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 18px;
+    }
+
+    .admin-stat-icon {
+        width: 46px;
+        height: 46px;
+        border-radius: 13px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 21px;
+    }
+
+    .icon-blue {
+        background: #e0eaff;
+        color: #2563eb;
+    }
+
+    .icon-purple {
+        background: #ede9fe;
+        color: #7c3aed;
+    }
+
+    .icon-green {
+        background: #dcfce7;
+        color: #16a34a;
+    }
+
+    .icon-orange {
+        background: #ffedd5;
+        color: #ea580c;
+    }
+
+    .icon-pink {
+        background: #fce7f3;
+        color: #db2777;
+    }
+
+    .icon-teal {
+        background: #ccfbf1;
+        color: #0f766e;
+    }
+
+    .admin-stat-label {
+        color: #64748b;
+        font-size: 13px;
+        font-weight: 600;
+        margin-bottom: 7px;
+    }
+
+    .admin-stat-value {
+        color: #172554;
+        font-size: 29px;
+        font-weight: 750;
+        margin-bottom: 0;
+    }
+
+    .admin-section {
+        background: white;
+        border: 1px solid #edf0f5;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 5px 20px rgba(30, 41, 59, 0.04);
+        margin-top: 25px;
+    }
+
+    .admin-section-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 5px;
+    }
+
+    .admin-section-subtitle {
+        font-size: 13px;
+        color: #64748b;
+    }
+
+    .user-overview-card {
+        background: #f8fafc;
+        border: 1px solid #edf0f5;
+        border-radius: 12px;
+        padding: 18px;
+        height: 100%;
+    }
+
+    .user-overview-card h3 {
+        font-weight: 750;
+        color: #172554;
+        margin: 8px 0 0;
+    }
+
+    .user-overview-card p {
+        color: #64748b;
+        font-size: 13px;
+        margin-bottom: 0;
+    }
+
+    .admin-manage-btn {
+        background: linear-gradient(120deg, #4f46e5, #6366f1);
+        color: white;
+        border: none;
+        border-radius: 9px;
+        padding: 10px 18px;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+    .admin-manage-btn:hover {
+        color: white;
+        background: #4338ca;
+    }
+
+    .admin-table thead th {
+        background: #f8fafc;
+        color: #475569;
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+        border-bottom: 1px solid #e2e8f0;
+        padding: 14px;
+    }
+
+    .admin-table tbody td {
+        padding: 15px 14px;
+        vertical-align: middle;
+        color: #334155;
+        font-size: 14px;
+    }
+
+    .student-avatar {
+        width: 35px;
+        height: 35px;
+        border-radius: 10px;
+        background: #e0e7ff;
+        color: #4338ca;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        margin-right: 9px;
+        font-weight: 700;
+    }
+
+    .age-card {
+        display: flex;
+        align-items: center;
+        gap: 18px;
+    }
+
+    @media (max-width: 576px) {
+        .admin-welcome {
+            padding: 22px;
+        }
+
+        .admin-section {
+            padding: 18px;
+        }
+
+        .admin-stat-value {
+            font-size: 25px;
+        }
+    }
+</style>
+
+
+<!-- WELCOME BANNER -->
+<div class="admin-welcome">
+
+    <div class="row align-items-center">
+
+        <div class="col-md-9">
+
+            <h3>
+                Welcome, Administrator!
+            </h3>
+
+            <p>
+                Manage students, teachers, semesters, subjects
+                and academic activities from one place.
+            </p>
+
+        </div>
+
+        <div class="col-md-3 text-md-end d-none d-md-block">
+
+            <i class="bi bi-speedometer2 welcome-icon"></i>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- MAIN STATISTICS -->
+<div class="row g-3">
+
+    <div class="col-xl-4 col-md-6">
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-top">
+                <div class="admin-stat-icon icon-blue">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+            </div>
+
+            <div class="admin-stat-label">
+                Total Students
+            </div>
+
+            <h2 class="admin-stat-value">
+                {{ total_students }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-xl-4 col-md-6">
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-top">
+                <div class="admin-stat-icon icon-purple">
+                    <i class="bi bi-person-workspace"></i>
+                </div>
+            </div>
+
+            <div class="admin-stat-label">
+                Total Teachers
+            </div>
+
+            <h2 class="admin-stat-value">
+                {{ total_teachers }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-xl-4 col-md-6">
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-top">
+                <div class="admin-stat-icon icon-green">
+                    <i class="bi bi-person-badge-fill"></i>
+                </div>
+            </div>
+
+            <div class="admin-stat-label">
+                Total Users
+            </div>
+
+            <h2 class="admin-stat-value">
+                {{ total_users }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-xl-4 col-md-6">
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-top">
+                <div class="admin-stat-icon icon-orange">
+                    <i class="bi bi-calendar3"></i>
+                </div>
+            </div>
+
+            <div class="admin-stat-label">
+                Total Semesters
+            </div>
+
+            <h2 class="admin-stat-value">
+                {{ total_semesters }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-xl-4 col-md-6">
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-top">
+                <div class="admin-stat-icon icon-pink">
+                    <i class="bi bi-book-half"></i>
+                </div>
+            </div>
+
+            <div class="admin-stat-label">
+                Total Subjects & Labs
+            </div>
+
+            <h2 class="admin-stat-value">
+                {{ total_subjects }}
+            </h2>
+
+        </div>
+
+    </div>
+
+
+    <div class="col-xl-4 col-md-6">
+
+        <div class="admin-stat-card">
+
+            <div class="admin-stat-top">
+                <div class="admin-stat-icon icon-teal">
+                    <i class="bi bi-building"></i>
+                </div>
+            </div>
+
+            <div class="admin-stat-label">
+                Total Classes
+            </div>
+
+            <h2 class="admin-stat-value">
+                {{ total_classes }}
+            </h2>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- USER MANAGEMENT OVERVIEW -->
+<div class="admin-section">
+
+    <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+
+        <div>
+
+            <h4 class="admin-section-title">
+                <i class="bi bi-shield-lock-fill text-primary me-2"></i>
+                User Management Overview
+            </h4>
+
+            <div class="admin-section-subtitle">
+                Overview of registered system accounts.
+            </div>
+
+        </div>
+
+        <a href="{{ url_for('admin_users') }}"
+           class="admin-manage-btn">
+
+            <i class="bi bi-gear-fill me-2"></i>
+            Manage Users
+
+        </a>
+
+    </div>
+
+
+    <div class="row g-3">
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="user-overview-card">
+
+                <div class="admin-stat-icon icon-purple">
+                    <i class="bi bi-shield-fill-check"></i>
+                </div>
+
+                <p class="mt-3">Admin Accounts</p>
+
+                <h3>{{ total_admins }}</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="user-overview-card">
+
+                <div class="admin-stat-icon icon-orange">
+                    <i class="bi bi-person-video3"></i>
+                </div>
+
+                <p class="mt-3">HOD Accounts</p>
+
+                <h3>{{ total_hods }}</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="user-overview-card">
+
+                <div class="admin-stat-icon icon-blue">
+                    <i class="bi bi-person-workspace"></i>
+                </div>
+
+                <p class="mt-3">Teacher Accounts</p>
+
+                <h3>{{ total_teachers }}</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="user-overview-card">
+
+                <div class="admin-stat-icon icon-green">
+                    <i class="bi bi-mortarboard-fill"></i>
+                </div>
+
+                <p class="mt-3">Student Accounts</p>
+
+                <h3>{{ total_students_users }}</h3>
+
+            </div>
+
+        </div>
+
+
+        <div class="col-xl-4 col-md-6">
+
+            <div class="user-overview-card">
+
+                <div class="admin-stat-icon icon-teal">
+                    <i class="bi bi-people-fill"></i>
+                </div>
+
+                <p class="mt-3">Total Registered Users</p>
+
+                <h3>{{ total_users }}</h3>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- AVERAGE STUDENT AGE -->
+<div class="row g-3 mt-1">
+
+    <div class="col-md-6">
+
+        <div class="admin-stat-card age-card">
+
+            <div class="admin-stat-icon icon-orange">
+                <i class="bi bi-person-heart"></i>
+            </div>
+
+            <div>
+
+                <div class="admin-stat-label">
+                    Average Student Age
+                </div>
+
+                <h2 class="admin-stat-value">
+
+                    {{ average_age }}
+
+                    <small class="fs-6 text-muted">
+                        Years
+                    </small>
+
+                </h2>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+
+<!-- RECENTLY REGISTERED STUDENTS -->
+<div class="admin-section">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-2 mb-4">
+
+        <div>
+
+            <h4 class="admin-section-title">
+                <i class="bi bi-clock-history text-primary me-2"></i>
+                Recently Registered Students
+            </h4>
+
+            <div class="admin-section-subtitle">
+                Latest student registrations in the system.
+            </div>
+
+        </div>
+
+        <span class="badge rounded-pill bg-primary-subtle text-primary px-3 py-2">
+
+            <i class="bi bi-people me-1"></i>
+            Recent Records
+
+        </span>
+
+    </div>
+
+
+    <div class="table-responsive">
+
+        <table class="table table-hover admin-table mb-0">
+
+            <thead>
+
+                <tr>
+                    <th>Student Name</th>
+                    <th>Roll Number</th>
+                    <th>Class</th>
+                </tr>
+
+            </thead>
+
+
+            <tbody>
+
+                {% for student in recent_students %}
+
+                <tr>
+
+                    <td>
+
+                        <span class="student-avatar">
+                            {{ student.name[:1]|upper }}
+                        </span>
+
+                        <span class="fw-semibold">
+                            {{ student.name }}
+                        </span>
+
+                    </td>
+
+                    <td>
+
+                        <span class="badge bg-light text-dark border">
+                            {{ student.roll_number }}
+                        </span>
+
+                    </td>
+
+                    <td>
+                        {{ student.class_name or '-' }}
+                    </td>
+
+                </tr>
+
+                {% else %}
+
+                <tr>
+
+                    <td colspan="3" class="text-center py-5">
+
+                        <i class="bi bi-inbox text-muted"
+                           style="font-size: 35px;"></i>
+
+                        <p class="text-muted mt-2 mb-0">
+                            No students registered yet.
+                        </p>
+
+                    </td>
+
+                </tr>
+
+                {% endfor %}
+
+            </tbody>
+
+        </table>
+
+    </div>
+
+</div>
+
+
+{% endblock %}

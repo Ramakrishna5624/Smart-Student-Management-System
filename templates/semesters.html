@@ -1,0 +1,383 @@
+{% extends "base.html" %}
+
+{% block title %}Semester Management | Smart SMS{% endblock %}
+
+{% block heading %}Semester Management{% endblock %}
+
+{% block content %}
+
+<style>
+    .semester-hero {
+        background: linear-gradient(120deg, #172554, #3730a3, #6366f1);
+        color: white;
+        padding: 28px;
+        border-radius: 18px;
+        margin-bottom: 24px;
+        box-shadow: 0 8px 25px rgba(55, 48, 163, 0.15);
+    }
+
+    .semester-hero h3 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .semester-card {
+        background: #fff;
+        border: 1px solid #e9edf5;
+        border-radius: 16px;
+        padding: 24px;
+        box-shadow: 0 4px 15px rgba(15, 23, 42, 0.04);
+        height: 100%;
+    }
+
+    .semester-icon {
+        width: 45px;
+        height: 45px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 20px;
+        background: #e0e7ff;
+        color: #4338ca;
+    }
+
+    .semester-section-title {
+        font-size: 18px;
+        font-weight: 700;
+        color: #1e293b;
+        margin-bottom: 5px;
+    }
+
+    .semester-section-subtitle {
+        font-size: 13px;
+        color: #64748b;
+        margin-bottom: 22px;
+    }
+
+    .semester-form .form-label {
+        font-weight: 600;
+        color: #334155;
+        font-size: 13px;
+    }
+
+    .semester-form .form-control {
+        min-height: 46px;
+        border-radius: 10px;
+        border: 1px solid #dbe2ea;
+    }
+
+    .semester-form .form-control:focus {
+        border-color: #6366f1;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.12);
+    }
+
+    .semester-table thead th {
+        background: #f1f5f9;
+        color: #475569;
+        font-size: 12px;
+        text-transform: uppercase;
+        padding: 15px;
+        white-space: nowrap;
+        border-bottom: none;
+    }
+
+    .semester-table tbody td {
+        padding: 16px 15px;
+        vertical-align: middle;
+        color: #334155;
+    }
+
+    .semester-badge {
+        background: #e0e7ff;
+        color: #3730a3;
+        padding: 7px 13px;
+        border-radius: 8px;
+        font-size: 12px;
+        font-weight: 700;
+    }
+
+    .subject-count {
+        display: inline-flex;
+        align-items: center;
+        gap: 7px;
+        background: #f0fdf4;
+        color: #15803d;
+        padding: 7px 12px;
+        border-radius: 8px;
+        font-size: 13px;
+        font-weight: 600;
+    }
+
+    .empty-semester {
+        text-align: center;
+        padding: 35px 15px;
+        color: #64748b;
+    }
+
+    .empty-semester i {
+        font-size: 35px;
+        color: #94a3b8;
+        margin-bottom: 12px;
+    }
+</style>
+
+
+<!-- PAGE HEADER -->
+
+<div class="semester-hero">
+
+    <h3>
+        <i class="bi bi-calendar3 me-2"></i>
+        Academic Semester Management
+    </h3>
+
+    <p class="mb-0 opacity-75">
+        Create academic semesters and manage the semester structure
+        for your institution.
+    </p>
+
+</div>
+
+
+<div class="row g-4">
+
+    <!-- ADD SEMESTER FORM -->
+
+    <div class="col-lg-5">
+
+        <div class="semester-card">
+
+            <div class="d-flex align-items-center mb-4">
+
+                <div class="semester-icon me-3">
+                    <i class="bi bi-plus-circle"></i>
+                </div>
+
+                <div>
+
+                    <h5 class="semester-section-title">
+                        Add New Semester
+                    </h5>
+
+                    <p class="semester-section-subtitle mb-0">
+                        Register a new academic semester.
+                    </p>
+
+                </div>
+
+            </div>
+
+
+            <form method="POST"
+                  action="{{ url_for('add_semester') }}"
+                  class="semester-form">
+
+                <!-- ACADEMIC YEAR -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        <i class="bi bi-calendar-event me-1"></i>
+                        Academic Year
+                    </label>
+
+                    <input
+                        type="text"
+                        name="academic_year"
+                        class="form-control"
+                        placeholder="Example: 2026-2027"
+                        pattern="[0-9]{4}-[0-9]{4}"
+                        title="Enter academic year in YYYY-YYYY format"
+                        required
+                    >
+
+                    <small class="text-muted">
+                        Enter the academic year in YYYY-YYYY format.
+                    </small>
+
+                </div>
+
+
+                <!-- SEMESTER SELECTION -->
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+                        <i class="bi bi-bookmark-check me-1"></i>
+                        Select Semester
+                    </label>
+
+                    <select
+                        name="semester_name"
+                        class="form-select form-control"
+                        required
+                    >
+
+                        <option value="">
+                            Select Semester
+                        </option>
+
+                        <option value="1-1">1-1</option>
+                        <option value="1-2">1-2</option>
+                        <option value="2-1">2-1</option>
+                        <option value="2-2">2-2</option>
+                        <option value="3-1">3-1</option>
+                        <option value="3-2">3-2</option>
+                        <option value="4-1">4-1</option>
+                        <option value="4-2">4-2</option>
+
+                    </select>
+
+                </div>
+
+
+                <button type="submit"
+                        class="btn btn-primary w-100">
+
+                    <i class="bi bi-plus-lg me-2"></i>
+                    Add Semester
+
+                </button>
+
+            </form>
+
+        </div>
+
+    </div>
+
+
+    <!-- SEMESTER LIST -->
+
+    <div class="col-lg-7">
+
+        <div class="semester-card">
+
+            <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 mb-4">
+
+                <div class="d-flex align-items-center">
+
+                    <div class="semester-icon me-3">
+                        <i class="bi bi-collection"></i>
+                    </div>
+
+                    <div>
+
+                        <h5 class="semester-section-title">
+                            Available Semesters
+                        </h5>
+
+                        <p class="semester-section-subtitle mb-0">
+                            Registered academic semesters.
+                        </p>
+
+                    </div>
+
+                </div>
+
+                <span class="badge bg-primary-subtle text-primary px-3 py-2">
+
+                    {{ semesters|length }} Semesters
+
+                </span>
+
+            </div>
+
+
+            <div class="table-responsive">
+
+                <table class="table table-hover semester-table">
+
+                    <thead>
+
+                        <tr>
+
+                            <th>Academic Year</th>
+                            <th>Semester</th>
+                            <th>Subjects & Labs</th>
+
+                        </tr>
+
+                    </thead>
+
+                    <tbody>
+
+                        {% for semester in semesters %}
+
+                        <tr>
+
+                            <td>
+
+                                <div class="fw-semibold">
+
+                                    <i class="bi bi-calendar3 text-primary me-2"></i>
+
+                                    {{ semester.academic_year }}
+
+                                </div>
+
+                            </td>
+
+                            <td>
+
+                                <span class="semester-badge">
+
+                                    {{ semester.semester_name }}
+
+                                </span>
+
+                            </td>
+
+                            <td>
+
+                                <span class="subject-count">
+
+                                    <i class="bi bi-journal-bookmark"></i>
+
+                                    {{ semester.subjects|length }}
+
+                                </span>
+
+                            </td>
+
+                        </tr>
+
+                        {% else %}
+
+                        <tr>
+
+                            <td colspan="3">
+
+                                <div class="empty-semester">
+
+                                    <i class="bi bi-calendar-x d-block"></i>
+
+                                    <h6 class="fw-bold text-dark">
+                                        No Semesters Available
+                                    </h6>
+
+                                    <p class="small mb-0">
+                                        Add your first academic semester using the form.
+                                    </p>
+
+                                </div>
+
+                            </td>
+
+                        </tr>
+
+                        {% endfor %}
+
+                    </tbody>
+
+                </table>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

@@ -1,0 +1,367 @@
+{% extends "base.html" %}
+
+{% block title %}Edit Student Details{% endblock %}
+
+{% block heading %}Edit Student Details{% endblock %}
+
+{% block content %}
+
+<style>
+    .edit-hero {
+        background: linear-gradient(120deg, #172554, #4338ca);
+        color: white;
+        padding: 28px;
+        border-radius: 18px;
+        margin-bottom: 25px;
+    }
+
+    .edit-hero h3 {
+        font-weight: 700;
+        margin-bottom: 8px;
+    }
+
+    .edit-hero p {
+        color: #dbeafe;
+        margin-bottom: 0;
+    }
+
+    .edit-card {
+        background: white;
+        border: 1px solid #e8edf5;
+        border-radius: 18px;
+        box-shadow: 0 5px 20px rgba(15, 23, 42, .04);
+        overflow: hidden;
+    }
+
+    .edit-card-header {
+        padding: 24px;
+        border-bottom: 1px solid #edf0f5;
+    }
+
+    .edit-card-body {
+        padding: 28px;
+    }
+
+    .section-heading {
+        font-size: 15px;
+        font-weight: 700;
+        color: #4338ca;
+        margin-bottom: 22px;
+        padding-bottom: 12px;
+        border-bottom: 1px solid #e8edf5;
+    }
+
+    .form-label {
+        font-weight: 600;
+        color: #334155;
+        font-size: 13px;
+        margin-bottom: 8px;
+    }
+
+    .form-control {
+        border-radius: 9px;
+        padding: 11px 13px;
+        border-color: #dbe2ea;
+    }
+
+    .form-control:focus {
+        border-color: #818cf8;
+        box-shadow: 0 0 0 3px rgba(99, 102, 241, .12);
+    }
+
+    .roll-info {
+        background: #f8fafc;
+        border: 1px solid #e2e8f0;
+        border-radius: 9px;
+        padding: 12px 14px;
+        color: #475569;
+        font-weight: 600;
+    }
+
+    .edit-icon {
+        width: 48px;
+        height: 48px;
+        border-radius: 13px;
+        background: #eef2ff;
+        color: #4338ca;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        font-size: 23px;
+    }
+
+    .edit-footer {
+        border-top: 1px solid #edf0f5;
+        padding: 20px 28px;
+        background: #fafbfe;
+    }
+</style>
+
+
+<!-- PAGE HEADER -->
+
+<div class="edit-hero">
+
+    <div class="d-flex justify-content-between align-items-center flex-wrap gap-3">
+
+        <div>
+
+            <h3>
+                <i class="bi bi-person-gear me-2"></i>
+                Edit Student Details
+            </h3>
+
+            <p>
+                Update and maintain registered student information.
+            </p>
+
+        </div>
+
+        <a href="{{ url_for('students') }}"
+           class="btn btn-light fw-semibold px-4">
+
+            <i class="bi bi-arrow-left me-2"></i>
+            Back to Students
+
+        </a>
+
+    </div>
+
+</div>
+
+
+<!-- EDIT FORM -->
+
+<div class="edit-card">
+
+    <div class="edit-card-header">
+
+        <div class="d-flex align-items-center gap-3">
+
+            <div class="edit-icon">
+                <i class="bi bi-person-vcard"></i>
+            </div>
+
+            <div>
+
+                <h5 class="fw-bold mb-1">
+                    Update Student Information
+                </h5>
+
+                <small class="text-muted">
+                    Modify the student details and save your changes.
+                </small>
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <form method="POST">
+
+        <div class="edit-card-body">
+
+            <!-- PERSONAL INFORMATION -->
+
+            <h6 class="section-heading">
+
+                <i class="bi bi-person-lines-fill me-2"></i>
+                Personal Information
+
+            </h6>
+
+
+            <div class="row g-4">
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Student Name <span class="text-danger">*</span>
+                    </label>
+
+                    <input type="text"
+                           name="name"
+                           class="form-control"
+                           value="{{ student.name }}"
+                           placeholder="Enter student name"
+                           required>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Roll Number
+                    </label>
+
+                    <div class="roll-info">
+
+                        <i class="bi bi-hash me-2 text-primary"></i>
+
+                        {{ student.roll_number }}
+
+                    </div>
+
+                    <small class="text-muted">
+                        Roll number cannot be changed here.
+                    </small>
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Student Email
+                    </label>
+
+                    <input type="email"
+                           name="email"
+                           class="form-control"
+                           value="{{ student.email or '' }}"
+                           placeholder="example@gmail.com">
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Contact Number
+                    </label>
+
+                    <input type="text"
+                           name="contact"
+                           class="form-control"
+                           value="{{ student.contact or '' }}"
+                           placeholder="Enter contact number">
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Father's Name
+                    </label>
+
+                    <input type="text"
+                           name="father_name"
+                           class="form-control"
+                           value="{{ student.father_name or '' }}"
+                           placeholder="Enter father's name">
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Mother's Name
+                    </label>
+
+                    <input type="text"
+                           name="mother_name"
+                           class="form-control"
+                           value="{{ student.mother_name or '' }}"
+                           placeholder="Enter mother's name">
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Age
+                    </label>
+
+                    <input type="number"
+                           name="age"
+                           class="form-control"
+                           value="{{ student.age or '' }}"
+                           min="1"
+                           max="100"
+                           placeholder="Enter age">
+
+                </div>
+
+
+                <div class="col-md-6">
+
+                    <label class="form-label">
+                        Class
+                    </label>
+
+                    <input type="text"
+                           name="class_name"
+                           class="form-control"
+                           value="{{ student.class_name or '' }}"
+                           placeholder="Enter class">
+
+                </div>
+
+
+                <div class="col-12">
+
+                    <label class="form-label">
+                        Address
+                    </label>
+
+                    <textarea name="address"
+                              class="form-control"
+                              rows="4"
+                              placeholder="Enter complete address">{{ student.address or '' }}</textarea>
+
+                </div>
+
+            </div>
+
+
+            <!-- INFORMATION MESSAGE -->
+
+            <div class="alert alert-info border-0 rounded-3 mt-4 mb-0">
+
+                <i class="bi bi-info-circle-fill me-2"></i>
+
+                Please verify all updated information before saving.
+
+            </div>
+
+        </div>
+
+
+        <!-- FOOTER BUTTONS -->
+
+        <div class="edit-footer">
+
+            <div class="d-flex flex-wrap justify-content-end gap-2">
+
+                <a href="{{ url_for('students') }}"
+                   class="btn btn-light border px-4">
+
+                    <i class="bi bi-x-circle me-1"></i>
+                    Cancel
+
+                </a>
+
+
+                <button type="submit"
+                        class="btn btn-primary px-4">
+
+                    <i class="bi bi-check-circle me-2"></i>
+                    Update Student
+
+                </button>
+
+            </div>
+
+        </div>
+
+    </form>
+
+</div>
+
+{% endblock %}
